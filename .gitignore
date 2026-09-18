@@ -1,0 +1,14 @@
+# Se publica SOLO lo que necesita la web. Todo lo demás (PDFs internos, originales,
+# backups, imágenes para Instagram, fotos sin publicar) queda en tu compu.
+/*
+!/index.html
+!/css/
+!/js/
+!/assets/
+!/README.md
+!/.gitignore
+!/.nojekyll
+!/.gitattributes
+# Fotos de la casa de Terravista: NO publicar hasta tener los datos (sacar esta línea cuando se publique)
+/assets/casa-terravista/
+.DS_Store
