@@ -2,6 +2,11 @@
 # backups, imágenes para Instagram, fotos sin publicar) queda en tu compu.
 /*
 !/index.html
+!/styles.css
+!/app.js
+!/properties.js
+!/fotos-lindas.js
+!/CNAME
 !/css/
 !/js/
 !/assets/
@@ -9,6 +14,4 @@
 !/.gitignore
 !/.nojekyll
 !/.gitattributes
-# Fotos de la casa de Terravista: NO publicar hasta tener los datos (sacar esta línea cuando se publique)
-/assets/casa-terravista/
 .DS_Store
