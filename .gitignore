@@ -7,11 +7,14 @@
 !/properties.js
 !/fotos-lindas.js
 !/CNAME
-!/css/
-!/js/
 !/assets/
 !/README.md
 !/.gitignore
 !/.nojekyll
 !/.gitattributes
 .DS_Store
+# Archivos que la web actual no usa (quedan solo en la compu)
+/assets/logo-massuco.png
+/assets/propiedades/*/card.jpg
+/assets/propiedades/larrea-139/
+/assets/propiedades/casa-terravista-hormigon/20.jpg
