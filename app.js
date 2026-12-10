@@ -1703,6 +1703,38 @@ function setupVacaciones(){
     else if(e.key === 'Home'){ e.preventDefault(); go(0); }
     else if(e.key === 'End'){ e.preventDefault(); go(slides().length - 1); }
   });
+  // Con las flechas del teclado alcanza con tener la galería en pantalla
+  // (sin hacer clic antes), salvo que haya una ventana abierta o se esté escribiendo.
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if(e.target === track || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    if(document.querySelector('#fichaOv.open, #ownerOv.open, #tas-overlay.open, #mobileMenu.open')) return;
+    var r = track.getBoundingClientRect();
+    if(r.top > innerHeight * 0.75 || r.bottom < innerHeight * 0.25) return;
+    e.preventDefault();
+    go(cur() + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  // Con el mouse también se puede arrastrar, como en las fichas
+  var drag = null;
+  track.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = {x:e.clientX, left:track.scrollLeft, from:cur(), moved:false};
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    var dx = e.clientX - drag.x;
+    if(!drag.moved && Math.abs(dx) > 5){ drag.moved = true; track.classList.add('is-dragging'); }
+    if(drag.moved){ track.scrollLeft = drag.left - dx; e.preventDefault(); }
+  });
+  window.addEventListener('pointerup', function(e){
+    if(!drag) return;
+    var d = drag; drag = null;
+    if(!d.moved) return;
+    track.classList.remove('is-dragging');
+    var dx = e.clientX - d.x, th = track.clientWidth * 0.12;
+    go(dx < -th ? d.from + 1 : dx > th ? d.from - 1 : d.from);
+  });
+  track.addEventListener('dragstart', function(e){ e.preventDefault(); });
   track.addEventListener('scroll', function(){ vacGalSync(); }, {passive:true});
   window.addEventListener('resize', vacGalSync);
   vacGalSync();

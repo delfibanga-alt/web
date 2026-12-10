@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210k">
+<link rel="stylesheet" href="styles.css?v=20261210l">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -248,7 +248,6 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
     <div class="vac-block vac-pools">
       <div class="vp-copy reveal">
-        <div class="section-tag">· Playa y pileta ·</div>
         <h3 class="vac-h3">Pileta, sol y <span class="hl">mar a dos cuadras</span></h3>
         <p class="vac-p">El complejo cuenta con dos piletas, una cubierta y climatizada y otra descubierta. Durante la temporada alta, cada unidad incluye una carpa en el Balneario Blue Beach.</p>
         <span class="vac-badge">⛱️ Carpa en Blue Beach incluida en temporada alta</span>
@@ -287,7 +286,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
     <div class="vac-block vac-where reveal">
       <div>
-        <div class="section-tag">· Dónde estamos ·</div>
+        <div class="vw-label">📍 Dónde estamos</div>
         <h3 class="vac-h3">Calle 32, entre Mar del Plata y Punta del Este</h3>
         <p class="vac-p">Las Gaviotas, Mar de las Pampas. A 250 metros de la playa.</p>
       </div>
@@ -636,7 +635,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210k"></script>
-<script src="app.js?v=20261210k"></script>
+<script src="fotos-lindas.js?v=20261210l"></script>
+<script src="app.js?v=20261210l"></script>
 </body>
 </html>
