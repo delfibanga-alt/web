@@ -951,3 +951,9 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 .hist-t::before{content:'';position:absolute;left:0;top:.68em;width:22px;height:3px;border-radius:2px;background:var(--red);}
 .hist-s{margin:8px 0 0 34px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.82);}
 @media(max-width:600px){.hist-card{padding:20px 22px 20px 20px;}.hist-card::after{font-size:96px;right:10px;top:-12px;}.hist-t{font-size:16px;padding-left:28px;}.hist-t::before{width:18px;}.hist-s{margin-left:28px;font-size:13.5px;}}
+
+/* Pie de página: logo oficial */
+.foot-logo{display:inline-block;}
+.foot-logo img{display:block;width:210px;max-width:100%;height:auto;}
+@media(max-width:760px){.foot-grid > div:first-child,.foot-grid > div:last-child{grid-column:1/-1;}.foot-links a,.foot-links span{overflow-wrap:anywhere;}}
+@media(max-width:600px){.foot-logo img{width:190px;}}

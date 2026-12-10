@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210o">
+<link rel="stylesheet" href="styles.css?v=20261210p">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -431,8 +431,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 <footer>
   <div class="wrap foot-grid">
     <div>
-      <div class="foot-name">massuco</div>
-      <div class="foot-sub">INMOBILIARIA</div>
+      <a href="#inicio" class="foot-logo" onclick="goTo('inicio');return false;" aria-label="Massuco Inmobiliaria — Ir al inicio"><img src="assets/logo-massuco-oficial.png" alt="Massuco Inmobiliaria" width="420" height="175" loading="lazy"></a>
     </div>
     <div>
       <div class="foot-h">Explorar</div>
@@ -631,7 +630,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210o"></script>
-<script src="app.js?v=20261210o"></script>
+<script src="fotos-lindas.js?v=20261210p"></script>
+<script src="app.js?v=20261210p"></script>
 </body>
 </html>
