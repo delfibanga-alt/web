@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210f">
+<link rel="stylesheet" href="styles.css?v=20261210g">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -120,8 +120,9 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
      acercan y se alejan en un espiral 3D (inspirado en Aluna), breve,
      hasta llegar al buscador. Decorativa: se omite con prefers-reduced-
      motion, donde queda solo el cartel de llegada. -->
-<section class="spiral-scroll" id="spiralScroll" aria-hidden="true">
+<section class="spiral-scroll" id="spiralScroll" aria-label="Propiedades destacadas">
   <div class="spiral-stage">
+    <div class="spiral-head"><span class="plan-tag">★ Propiedades destacadas</span></div>
     <div class="spiral-cards" id="spiralCards"></div>
     <div class="spiral-landing">
       <span class="plan-tag">Buscá tu próxima propiedad ↓</span>
@@ -634,7 +635,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210f"></script>
-<script src="app.js?v=20261210f"></script>
+<script src="fotos-lindas.js?v=20261210g"></script>
+<script src="app.js?v=20261210g"></script>
 </body>
 </html>

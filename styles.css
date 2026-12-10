@@ -227,12 +227,19 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdr
 .spiral-cards{position:relative;width:100%;height:100%;perspective:1400px;transition:opacity .25s linear;}
 .spiral-card{position:absolute;top:50%;left:50%;width:min(30vw,230px);aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);will-change:transform,opacity;}
 .spiral-card img{width:100%;height:100%;object-fit:cover;}
+button.spiral-card{padding:0;border:0;background:#222;cursor:pointer;font:inherit;text-align:left;}
+.sc-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;flex-direction:column;gap:2px;}
+.sc-cap b{font-size:13px;font-weight:700;line-height:1.2;}
+.sc-cap small{font-size:11px;opacity:.85;}
+.spiral-head{position:absolute;top:calc(var(--hdr-h,72px) + 14px);left:0;right:0;text-align:center;z-index:200;pointer-events:none;}
+.spiral-head .plan-tag{color:var(--brand-blue);justify-content:center;background:rgba(255,255,255,.92);padding:8px 16px;border-radius:999px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.12);}
 .spiral-landing{position:absolute;bottom:9%;left:0;right:0;text-align:center;opacity:0;transition:opacity .3s linear;}
 .spiral-landing .plan-tag{color:var(--brand-blue);justify-content:center;}
 @media (prefers-reduced-motion: reduce){
   .spiral-scroll{height:auto;padding:46px 0;}
   .spiral-stage{position:static;height:auto;}
   .spiral-cards{display:none;}
+  .spiral-head{display:none;}
   .spiral-landing{position:static;opacity:1;}
 }
 
@@ -926,3 +933,4 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 .vw-frame{flex:1 1 100%;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#e8eaed;aspect-ratio:3/1.1;min-height:240px;}
 .vw-frame iframe{width:100%;height:100%;border:0;display:block;}
 @media(max-width:600px){.vw-frame{aspect-ratio:4/3.4;}}
+@media(max-width:600px){.sc-cap{padding:22px 9px 7px;}.sc-cap b{font-size:10.5px;}.sc-cap small{font-size:9px;}}

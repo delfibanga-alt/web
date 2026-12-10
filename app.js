@@ -490,7 +490,34 @@ function scoreMissingPhotos(pool){
     im.src = job.src;
   })();
 }
+// PROPIEDADES DESTACADAS del espiral, elegidas a mano: [id, n° de foto].
+// Cada foto abre la ficha de su propiedad. Si una se vende o alquila, sale
+// sola y su lugar lo completa la elección automática de fotos lindas.
+var DESTACADAS = [
+  ['casa-terravista', 25],
+  ['almafuerte-3901', 1],
+  ['salta-700', 20],
+  ['casa-terravista-hormigon', 1],
+  ['dorrego-2844', 27],
+  ['j-diaz-de-solis-800', 17],
+  ['bolivar-946', 26],
+  ['o-higgins-457', 1]
+];
+function pickDestacadas(){
+  var out = [];
+  DESTACADAS.forEach(function(d){
+    var p = PROPERTIES.find(function(x){ return x.id === d[0]; });
+    if(p && isAvailable(p) && p.imgs && p.imgs[d[1]-1]) out.push({p:p, src:p.imgs[d[1]-1]});
+  });
+  return out;
+}
 function pickSpiralPhotos(){
+  var dest = pickDestacadas();
+  if(dest.length >= 8) return dest.slice(0, 8);
+  var auto = pickSpiralPhotosAuto().filter(function(c){ return !dest.some(function(d){ return d.p === c.p; }); });
+  return dest.concat(auto).slice(0, 8);
+}
+function pickSpiralPhotosAuto(){
   var pool = PROPERTIES.filter(function(p){
     return isAvailable(p) && p.imgs && p.imgs.length && p.espiral !== false && (p.espiral === true || !SPIRAL_SKIP_TYPES.test(p.type || ''));
   });
@@ -535,7 +562,10 @@ function setupSpiralScroll(){
   var photos = pickSpiralPhotos();
   if(!photos.length) return;
   cardsEl.innerHTML = photos.map(function(p, i){
-    return '<div class="spiral-card" data-i="'+i+'"><img src="'+p.src+'" alt="" loading="lazy"></div>';
+    var cap = (p.p.type || 'Propiedad') + ' · ' + zoneLabel(groupKey(p.p));
+    return '<button type="button" class="spiral-card" data-i="'+i+'" onclick="openFicha(\''+p.p.id+'\')" aria-label="Ver '+esc(p.p.title)+'">'+
+      '<img src="'+p.src+'" alt="" loading="lazy">'+
+      '<span class="sc-cap"><b>'+esc(cap)+'</b><small>Ver propiedad →</small></span></button>';
   }).join('');
   spiralCards = Array.prototype.slice.call(cardsEl.querySelectorAll('.spiral-card'));
   var n = spiralCards.length;
