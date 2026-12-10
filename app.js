@@ -1730,7 +1730,7 @@ function setupKeys(){
 // que buscar sea ágil). Los hermanos dentro de una grilla se escalonan. ──
 function setupAutoReveal(){
   var sel = ['#servicios .section-tag','#servicios .section-title','#servicios .section-desc','.srv-selector',
-             '#nosotros .section-tag','#nosotros .section-title','.tl-quote','.tl-track',
+             '#nosotros .section-tag','#nosotros .section-title','.hist-card',
              '#propietarios .section-tag','#propietarios .section-title','#propietarios .section-desc','#contacto .section-tag','#contacto .section-title','#contacto .section-desc','.contact-map-wrap',
              '#propiedades .section-tag','#propiedades .section-title','#propiedades .section-desc'];
   document.querySelectorAll(sel.join(',')).forEach(function(el){ el.classList.add('reveal'); });
