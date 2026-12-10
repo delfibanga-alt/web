@@ -320,22 +320,7 @@ window.MASSUCO_PROPERTIES = [
    "Fondo libre",
    "Alquilado con renta"
   ],
-  "imgs": [
-   "assets/propiedades/av-bicentenario-1199/01.jpg",
-   "assets/propiedades/av-bicentenario-1199/02.jpg",
-   "assets/propiedades/av-bicentenario-1199/03.jpg",
-   "assets/propiedades/av-bicentenario-1199/04.jpg",
-   "assets/propiedades/av-bicentenario-1199/05.jpg",
-   "assets/propiedades/av-bicentenario-1199/06.jpg",
-   "assets/propiedades/av-bicentenario-1199/07.jpg",
-   "assets/propiedades/av-bicentenario-1199/08.jpg",
-   "assets/propiedades/av-bicentenario-1199/09.jpg",
-   "assets/propiedades/av-bicentenario-1199/10.jpg",
-   "assets/propiedades/av-bicentenario-1199/11.jpg",
-   "assets/propiedades/av-bicentenario-1199/12.jpg",
-   "assets/propiedades/av-bicentenario-1199/13.jpg",
-   "assets/propiedades/av-bicentenario-1199/14.jpg"
-  ],
+  "imgs": ["assets/propiedades/av-bicentenario-1199/01.jpg", "assets/propiedades/av-bicentenario-1199/02.jpg", "assets/propiedades/av-bicentenario-1199/03.jpg", "assets/propiedades/av-bicentenario-1199/04.jpg", "assets/propiedades/av-bicentenario-1199/05.jpg", "assets/propiedades/av-bicentenario-1199/06.jpg", "assets/propiedades/av-bicentenario-1199/07.jpg", "assets/propiedades/av-bicentenario-1199/08.jpg", "assets/propiedades/av-bicentenario-1199/09.jpg", "assets/propiedades/av-bicentenario-1199/10.jpg", "assets/propiedades/av-bicentenario-1199/11.jpg", "assets/propiedades/av-bicentenario-1199/12.jpg", "assets/propiedades/av-bicentenario-1199/13.jpg", "assets/propiedades/av-bicentenario-1199/14.jpg"],
   "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20venta%3A%20Galp%C3%B3n%20de%202%20naves%20en%20venta%20en%20zona%20industrial%20de%20Merlo%20Sur%20%E2%80%93%20renta%20asegurada%20%28Av.%20Bicentenario%201199%2C%20entre%20Ruta%2040%20y%20Cervantes%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.6765,
   "lng": -58.7325,
