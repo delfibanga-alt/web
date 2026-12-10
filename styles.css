@@ -399,11 +399,8 @@ button.spiral-card{padding:0;border:0;background:#222;cursor:pointer;font:inheri
 .tl-text .name{color:var(--blue);font-weight:700;}
 /* Resaltado progresivo del texto real al scrollear (ver setupHistoriaReveal
    en app.js) — mismo texto, palabra por palabra se va "iluminando". */
-.tl-text.historia-anim p{color:rgba(36,35,32,.28);}
-.tl-text.historia-anim .word{color:rgba(36,35,32,.28);transition:color .25s ease;}
-.tl-text.historia-anim .word.lit{color:var(--ink);}
-.tl-text.historia-anim .name.word{color:rgba(31,58,147,.35);}
-.tl-text.historia-anim .name.word.lit{color:var(--blue);}
+.hist-card.historia-anim .word{color:rgba(255,255,255,.28);transition:color .25s ease;}
+.hist-card.historia-anim .word.lit{color:#fff;}
 .tl-quote{border-left:3px solid var(--red);padding-left:16px;font-style:italic;font-size:14.5px;color:rgba(36,35,32,.7);margin-top:14px;}
 .tl-track{display:flex;gap:0;margin-top:22px;}
 .tl-node{flex:1;position:relative;padding-top:20px;}

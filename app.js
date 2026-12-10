@@ -1817,11 +1817,13 @@ function wrapWordsInPlace(node){
   });
 }
 function setupHistoriaReveal(){
-  historiaEl = document.querySelector('.tl-text');
+  // El efecto de «iluminar palabras» va solo en la frase del cartel azul;
+  // el texto de Nosotros queda siempre legible, sin efecto.
+  historiaEl = document.querySelector('.hist-card');
   if(!historiaEl) return;
   if(REDUCE_MOTION || !('IntersectionObserver' in window)){ return; } // CSS deja el texto legible siempre
   historiaWords = [];
-  historiaEl.querySelectorAll('p').forEach(wrapWordsInPlace);
+  historiaEl.querySelectorAll('.hist-t').forEach(wrapWordsInPlace);
   if(!historiaWords.length) return;
   historiaEl.classList.add('historia-anim');
   window.addEventListener('scroll', onHistoriaScroll, {passive:true});
@@ -1835,8 +1837,8 @@ function onHistoriaScroll(){
     if(!historiaEl) return;
     var rect = historiaEl.getBoundingClientRect();
     var vh = window.innerHeight || 800;
-    var start = vh * 0.88;              // el bloque empieza a iluminarse al entrar
-    var span = vh * 0.55 + rect.height; // y termina de iluminarse ya bien entrado el scroll
+    var start = vh * 0.95;              // la frase empieza a iluminarse al entrar
+    var span = vh * 0.40 + rect.height; // y ya está completa al llegar a la mitad de la pantalla
     var progress = (start - rect.top) / span;
     progress = Math.max(0, Math.min(1, progress));
     var lit = Math.round(progress * historiaWords.length);
