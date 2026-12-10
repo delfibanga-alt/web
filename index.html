@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210e">
+<link rel="stylesheet" href="styles.css?v=20261210f">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -70,6 +70,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
     <div class="mobile-menu-inner">
       <a href="#inicio" onclick="goTo('inicio');toggleMenu(false);return false;">Inicio</a>
       <a href="#propiedades" onclick="verTodas();toggleMenu(false);return false;">Propiedades</a>
+      <a href="#propiedades" class="mm-bc" onclick="verCountries();toggleMenu(false);return false;">🌳 Countries y barrios cerrados</a>
       <a href="#servicios" onclick="goTo('servicios');toggleMenu(false);return false;">Servicios</a>
       <a href="#vacaciones" class="mm-vac" onclick="goTo('vacaciones');toggleMenu(false);return false;">🌊 Vacaciones · Ana del Mar</a>
       <a href="#nosotros" onclick="goTo('nosotros');toggleMenu(false);return false;">Nosotros</a>
@@ -161,7 +162,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
           <label class="sr-only" for="f-amb">Ambientes</label>
           <select class="f-select" id="f-amb"><option value="all">Ambientes: todos</option></select>
           <label class="f-apto" id="f-apto-wrap"><input type="checkbox" id="f-apto"> Apto crédito</label>
-          <label class="f-apto" id="f-bc-wrap"><input type="checkbox" id="f-bc"> 🏡 Countries y barrios cerrados</label>
+          <label class="f-apto" id="f-bc-wrap"><input type="checkbox" id="f-bc"> 🌳 Countries y barrios cerrados</label>
         </div>
         <div class="f-summary">
           <div class="f-count" id="f-count" aria-live="polite"></div>
@@ -633,7 +634,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210e"></script>
-<script src="app.js?v=20261210e"></script>
+<script src="fotos-lindas.js?v=20261210f"></script>
+<script src="app.js?v=20261210f"></script>
 </body>
 </html>

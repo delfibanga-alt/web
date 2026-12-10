@@ -302,6 +302,13 @@ function verCatalogo(opts, btn){
   // En celular el mapa ocupa mucho alto: bajamos directo al catálogo.
   goTo(window.innerWidth <= 980 ? 'catalogo' : 'propiedades');
 }
+// Menú «Countries y barrios cerrados»: catálogo con ese filtro ya marcado.
+function verCountries(){
+  state = Object.assign({}, DEFAULT_STATE, {bc:true});
+  syncFilterUI(true);
+  renderAnimated();
+  goTo(window.innerWidth <= 980 ? 'catalogo' : 'propiedades');
+}
 // «Ver todas las propiedades»: catálogo completo, sin filtros.
 function verTodas(){
   state = Object.assign({}, DEFAULT_STATE);

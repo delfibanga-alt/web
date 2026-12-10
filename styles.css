@@ -920,6 +920,7 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
   .vac-wa,.vac-end .btn-wa{width:100%;justify-content:center;}
 }
 .mm-vac{color:var(--blue) !important;font-weight:700;}
+.mm-bc{color:#1d6b3a !important;font-weight:700;}
 @media (prefers-reduced-motion: reduce){.vg-track{scroll-behavior:auto;}.vac-teaser,.vt-photo img{transition:none;}}
 @media(min-width:1021px) and (max-width:1180px){.hdr-nav a{padding:9px 8px;font-size:13px;}}
 .vw-frame{flex:1 1 100%;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#e8eaed;aspect-ratio:3/1.1;min-height:240px;}
