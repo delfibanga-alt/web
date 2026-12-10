@@ -494,7 +494,7 @@ function scoreMissingPhotos(pool){
 // Cada foto abre la ficha de su propiedad. Si una se vende o alquila, sale
 // sola y su lugar lo completa la elección automática de fotos lindas.
 var DESTACADAS = [
-  ['casa-terravista', 25],
+  ['casa-terravista', 1],
   ['almafuerte-3901', 1],
   ['salta-700', 20],
   ['casa-terravista-hormigon', 1],
