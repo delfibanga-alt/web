@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210l">
+<link rel="stylesheet" href="styles.css?v=20261210m">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -313,9 +313,8 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   </svg>
   <div class="wrap owners-grid">
     <div>
-      <div class="section-tag">· Para propietarios ·</div>
+      <div class="ow-tag">Para propietarios</div>
       <h2 class="section-title">¿Tenés una propiedad para <span class="hl">vender o alquilar</span>?</h2>
-      <p class="section-desc">Contanos qué tenés y revisamos si la incorporamos a nuestra cartera. Te respondemos por WhatsApp, con la misma atención de siempre.</p>
       <div class="owners-ctas">
         <button class="btn-red btn-owner" type="button" onclick="openOwner(this)">🏡 Quiero vender o alquilar mi propiedad</button>
         <button class="btn-ghost" type="button" onclick="openTasacion()">📋 Solo quiero una tasación</button>
@@ -635,7 +634,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210l"></script>
-<script src="app.js?v=20261210l"></script>
+<script src="fotos-lindas.js?v=20261210m"></script>
+<script src="app.js?v=20261210m"></script>
 </body>
 </html>
