@@ -232,7 +232,7 @@ button.spiral-card{padding:0;border:0;background:#222;cursor:pointer;font:inheri
 .sc-cap b{font-size:13px;font-weight:700;line-height:1.2;}
 .sc-cap small{font-size:11px;opacity:.85;}
 .spiral-head{position:absolute;top:calc(var(--hdr-h,72px) + 14px);left:0;right:0;text-align:center;z-index:200;pointer-events:none;}
-.spiral-head .plan-tag{color:var(--brand-blue);justify-content:center;background:rgba(255,255,255,.92);padding:8px 16px;border-radius:999px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.12);}
+.spiral-head .plan-tag{color:#fff;justify-content:center;background:var(--red);padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(217,4,41,.35);}
 .spiral-landing{position:absolute;bottom:9%;left:0;right:0;text-align:center;opacity:0;transition:opacity .3s linear;}
 .spiral-landing .plan-tag{color:var(--brand-blue);justify-content:center;}
 @media (prefers-reduced-motion: reduce){
