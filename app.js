@@ -18,7 +18,7 @@ var ZONE_ORDER = ['Merlo Centro','Merlo Sur','Merlo Norte','San Antonio de Padua
 var PRIVATE_LOCS = ['Barrio cerrado','Solar de Álvarez'];
 var TYPE_ORDER = ['Casa','Departamento','PH','Dúplex','Galpón','Terreno','Local','Oficina'];
 
-var DEFAULT_STATE = { tab:'all', loc:'all', type:'all', amb:'all', apto:false };
+var DEFAULT_STATE = { tab:'all', loc:'all', type:'all', amb:'all', apto:false, bc:false };
 var state = Object.assign({}, DEFAULT_STATE);
 var curFichaId = null, curImgIdx = 0;
 // Casa protagonista de la portada a pantalla completa:
@@ -580,7 +580,7 @@ function setupSpiralScroll(){
 //  estado (`state`), así que siempre muestran el mismo conjunto.
 // ════════════════════════════════════════════════════════════════════
 var ZONE_LABEL = {
-  'Barrio cerrado':'Barrios cerrados',
+  'Barrio cerrado':'Countries y barrios cerrados',
   'Barrio cerrado|Terravista':'Barrio Terravista',
   'Barrio cerrado|Country Banco Provincia':'Country Banco Provincia'
 };
@@ -600,6 +600,8 @@ function groupKey(p){
   }
   return p.loc;
 }
+// Countries y barrios cerrados/privados (filtro propio, además de la zona)
+function isGated(p){ return p.loc === 'Barrio cerrado' || /barrio (cerrado|privado)|country/i.test((p.loc||'')+' '+(p.title||'')); }
 function locMatches(p, loc){ return loc === 'all' || p.loc === loc || groupKey(p) === loc; }
 // Opciones de zona: cada localidad y, dentro de barrios cerrados, cada barrio
 function zoneOptions(){
@@ -625,6 +627,7 @@ function matchesFilters(p, skip){
   if(skip!=='type' && state.type !== 'all' && p.type !== state.type) return false;
   if(skip!=='amb'  && state.amb !== 'all' && String(p.ambientes) !== String(state.amb)) return false;
   if(skip!=='apto' && state.apto && !p.aptoCredito) return false;
+  if(skip!=='bc'   && state.bc && !isGated(p)) return false;
   return true;
 }
 function countBy(skip, key){
@@ -699,6 +702,7 @@ function setupFilterOptions(){
   locSel.addEventListener('change', function(e){ setZone(e.target.value); });
   sel.addEventListener('change', function(e){ state.amb = e.target.value; renderAnimated(); });
   document.getElementById('f-apto').addEventListener('change', function(e){ state.apto = e.target.checked; renderAnimated(); });
+  document.getElementById('f-bc').addEventListener('change', function(e){ state.bc = e.target.checked; renderAnimated(); });
   // Pasar el mouse por una tarjeta ilumina su grupo en el mapa
   var grid = document.getElementById('propGrid');
   grid.addEventListener('mouseover', function(e){
@@ -732,6 +736,7 @@ function syncFilterUI(animate){
   locSel.value = state.loc;
   document.getElementById('f-amb').value = state.amb;
   document.getElementById('f-apto').checked = state.apto;
+  document.getElementById('f-bc').checked = state.bc;
   updateAptoVisibility();
 }
 function resetFilters(){
@@ -1102,6 +1107,7 @@ function renderActiveFilters(){
   if(state.loc !== 'all') items.push(['loc', zoneLabel(state.loc)]);
   if(state.amb !== 'all') items.push(['amb', state.amb + ' amb.']);
   if(state.apto) items.push(['apto', 'Apto crédito']);
+  if(state.bc) items.push(['bc', 'Countries y barrios cerrados']);
   el.innerHTML = items.map(function(it){
     return '<button type="button" class="fa-chip" onclick="clearFilter(\''+it[0]+'\')" aria-label="Quitar filtro '+esc(it[1])+'">'+it[1]+' <span aria-hidden="true">×</span></button>';
   }).join('');
