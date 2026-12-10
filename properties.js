@@ -477,16 +477,7 @@ window.MASSUCO_PROPERTIES = [
    "Contrato 2 años",
    "Ajuste ICL"
   ],
-  "imgs": [
-   "assets/propiedades/riobamba-128/01.jpg",
-   "assets/propiedades/riobamba-128/02.jpg",
-   "assets/propiedades/riobamba-128/03.jpg",
-   "assets/propiedades/riobamba-128/04.jpg",
-   "assets/propiedades/riobamba-128/05.jpg",
-   "assets/propiedades/riobamba-128/06.jpg",
-   "assets/propiedades/riobamba-128/07.jpg",
-   "assets/propiedades/riobamba-128/08.jpg"
-  ],
+  "imgs": ["assets/propiedades/riobamba-128/01.jpg", "assets/propiedades/riobamba-128/02.jpg", "assets/propiedades/riobamba-128/03.jpg", "assets/propiedades/riobamba-128/04.jpg", "assets/propiedades/riobamba-128/05.jpg", "assets/propiedades/riobamba-128/06.jpg", "assets/propiedades/riobamba-128/07.jpg", "assets/propiedades/riobamba-128/08.jpg"],
   "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Departamento%202%20ambientes%20con%20cochera%20y%20balc%C3%B3n%20en%20Merlo%20Sur%20%28Riobamba%20128%2C%20entre%20Pasteur%20y%20Almafuerte%20%281%C2%B0%20piso%20al%20frente%29%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.6695,
   "lng": -58.7215,
