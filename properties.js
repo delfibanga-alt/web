@@ -578,19 +578,7 @@ window.MASSUCO_PROPERTIES = [
    "Contrato 2 años",
    "Ajuste ICL"
   ],
-  "imgs": [
-   "assets/propiedades/scalabrini-ortiz-400/01.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/02.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/03.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/04.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/05.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/06.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/07.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/08.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/09.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/10.jpg",
-   "assets/propiedades/scalabrini-ortiz-400/11.jpg"
-  ],
+  "imgs": ["assets/propiedades/scalabrini-ortiz-400/01.jpg", "assets/propiedades/scalabrini-ortiz-400/02.jpg", "assets/propiedades/scalabrini-ortiz-400/03.jpg", "assets/propiedades/scalabrini-ortiz-400/04.jpg", "assets/propiedades/scalabrini-ortiz-400/05.jpg", "assets/propiedades/scalabrini-ortiz-400/06.jpg", "assets/propiedades/scalabrini-ortiz-400/07.jpg", "assets/propiedades/scalabrini-ortiz-400/08.jpg", "assets/propiedades/scalabrini-ortiz-400/09.jpg", "assets/propiedades/scalabrini-ortiz-400/10.jpg", "assets/propiedades/scalabrini-ortiz-400/11.jpg"],
   "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Departamento%202%20ambientes%20con%20cochera%20en%20San%20Antonio%20de%20Padua%20%28Pte.%20Alfons%C3%ADn%201487%2C%20esquina%20Scalabrini%20Ortiz%20%281%C2%B0%20piso%29%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.66551,
   "lng": -58.69848,
