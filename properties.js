@@ -2642,7 +2642,7 @@ window.MASSUCO_PROPERTIES = [
   "id": "bolivar-946",
   "title": "Excelente chalet moderno con pileta, galería con parrilla y 3 cocheras – Merlo Centro",
   "addr": "Bolívar 946",
-  "loc": "Merlo Sur",
+  "loc": "Merlo Centro",
   "type": "Casa",
   "typeKey": "casa",
   "op": "sale",
@@ -2658,7 +2658,7 @@ window.MASSUCO_PROPERTIES = [
   "cocheras": 3,
   "antiguedad": "5",
   "aptoCredito": true,
-  "desc": "Chalet en venta en Merlo Sur, sobre Bolívar 946. 250 m² cubiertos sobre lote de 470 m² (10 m frente x 47 m fondo). Planta baja: cochera para 3 autos, amplio living en doble altura, luminosa cocina comedor con excelentes muebles, toilette, lavadero, galería cubierta con parrilla, habitación de guardado, pileta de 4x6 revestida con venecitas y parque. Planta alta: escritorio, master suite con vestidor y baño en suite con balcón con vista al parque, un dormitorio con placard, baño en suite y balcón con vista al parque. Calefacción tiro balanceado. Estado excelente. 5 años de antigüedad. Apto a crédito bancario.",
+  "desc": "Chalet en venta en Merlo Centro, sobre Bolívar 946. 250 m² cubiertos sobre lote de 470 m² (10 m frente x 47 m fondo). Planta baja: cochera para 3 autos, amplio living en doble altura, luminosa cocina comedor con excelentes muebles, toilette, lavadero, galería cubierta con parrilla, habitación de guardado, pileta de 4x6 revestida con venecitas y parque. Planta alta: escritorio, master suite con vestidor y baño en suite con balcón con vista al parque, un dormitorio con placard, baño en suite y balcón con vista al parque. Calefacción tiro balanceado. Estado excelente. 5 años de antigüedad. Apto a crédito bancario.",
   "feats": [
    "Pileta 4x6",
    "Galería con parrilla",
