@@ -239,13 +239,48 @@ function fillSelect(sel, items){
 }
 
 // ── Scroll a sección, respetando el header fijo y prefers-reduced-motion ──
+// Ir a una sección. En el celular la página es muy larga (el listado de
+// propiedades), y un desplazamiento suave de miles de píxeles se corta
+// en iPhone con cualquier roce o cuando cargan fotos: parecía que el
+// botón no respondía. Por eso, si la sección está lejos, saltamos al
+// instante hasta casi llegar y solo el último tramo es suave. Al final
+// se corrige la posición por si alguna foto cambió el alto de la página.
+function goToTarget(el){
+  var header = document.querySelector('header');
+  var menu = document.getElementById('mobileMenu');
+  var headerH = header ? header.offsetHeight : 0;
+  // El menú del celular se está cerrando: su alto no cuenta.
+  if(menu && header && header.contains(menu)) headerH -= menu.offsetHeight;
+  return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerH - 14);
+}
 function goTo(id){
   var el = document.getElementById(id);
   if(!el) return;
-  var header = document.querySelector('header');
-  var headerH = header ? header.offsetHeight : 0;
-  var y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 14;
-  window.scrollTo({top: Math.max(y,0), behavior: REDUCE_MOTION ? 'auto' : 'smooth'});
+  var y = goToTarget(el);
+  var vh = window.innerHeight || 800;
+  var dist = y - window.pageYOffset;
+  if(REDUCE_MOTION){ window.scrollTo({top: y, behavior: 'instant'}); return; }
+  if(Math.abs(dist) > vh * 1.5){
+    // 'instant': la hoja de estilos pide scroll suave para todo el html.
+    window.scrollTo({top: y - Math.sign(dist) * vh * 0.6, behavior: 'instant'});
+  }
+  requestAnimationFrame(function(){
+    window.scrollTo({top: goToTarget(el), behavior: 'smooth'});
+  });
+  // Mientras cargan fotos más arriba la sección se corre: re-ajustamos
+  // unas veces, salvo que la persona toque o scrollee (no la peleamos).
+  clearTimeout(goTo._fix);
+  var tries = 0;
+  function stop(){ clearTimeout(goTo._fix); window.removeEventListener('touchstart', stop); window.removeEventListener('wheel', stop); }
+  window.addEventListener('touchstart', stop, {passive:true, once:true});
+  window.addEventListener('wheel', stop, {passive:true, once:true});
+  (function fix(){
+    goTo._fix = setTimeout(function(){
+      var t = goToTarget(el);
+      if(Math.abs(window.pageYOffset - t) > 30) window.scrollTo({top: t, behavior: 'smooth'});
+      if(++tries < 5) fix(); else stop();
+    }, tries ? 500 : 800);
+  })();
 }
 function toggleMenu(force){
   var m = document.getElementById('mobileMenu');
@@ -1388,6 +1423,39 @@ function setupFichaGallery(p){
   }
   track.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(sync); } }, {passive:true});
   track.scrollLeft = 0;
+  // En la computadora también se puede arrastrar la foto con el mouse,
+  // igual que con el dedo en el celular (al soltar, se acomoda en la foto
+  // más cercana en la dirección del arrastre).
+  if(slides.length > 1){
+    var drag = null;
+    track.addEventListener('pointerdown', function(e){
+      if(e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = {x:e.clientX, left:track.scrollLeft, start:curImgIdx, moved:false};
+      track.classList.add('is-dragging');
+      try{ track.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    track.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var dx = e.clientX - drag.x;
+      if(Math.abs(dx) > 4) drag.moved = true;
+      track.scrollLeft = drag.left - dx;
+    });
+    function endDrag(e){
+      if(!drag) return;
+      var dx = e.clientX - drag.x, w = track.clientWidth || 1;
+      var target = drag.start;
+      if(dx < -w * 0.12) target = drag.start + 1;
+      else if(dx > w * 0.12) target = drag.start - 1;
+      target = Math.max(0, Math.min(slides.length - 1, target));
+      var moved = drag.moved;
+      drag = null;
+      track.classList.remove('is-dragging');
+      track.scrollTo({left: target * w, behavior: REDUCE_MOTION ? 'auto' : 'smooth'});
+      if(moved){ track.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); }, {capture:true, once:true}); }
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+  }
 }
 // WhatsApp desde una ficha: el mensaje siempre lleva la referencia de la
 // propiedad (y el link a su ficha cuando el sitio está publicado), así
