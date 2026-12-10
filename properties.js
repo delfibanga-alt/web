@@ -50,6 +50,52 @@
 
 window.MASSUCO_PROPERTIES = [
  {
+  "id": "rawson-545-2-piso",
+  "title": "Departamento 2 ambientes con balcón en venta en Merlo Sur – apto crédito",
+  "addr": "Rawson 545, 2° piso, entre Pte. Perón y Alberdi",
+  "loc": "Merlo Sur",
+  "type": "Departamento",
+  "typeKey": "depto",
+  "op": "sale",
+  "status": null,
+  "featured": false,
+  "priceNum": 55000,
+  "priceFmt": "USD 55.000",
+  "priceSuf": "",
+  "expensas": "",
+  "ambientes": 2,
+  "dormitorios": 1,
+  "banos": 1,
+  "cocheras": 0,
+  "antiguedad": "15",
+  "aptoCredito": true,
+  "desc": "Departamento de 2 ambientes en venta en Merlo Sur, sobre Rawson 545 entre Pte. Perón y Alberdi, 2° piso por escalera, al frente. Amplia cocina comedor con bajo mesada, horno y anafe, dormitorio con placard y pisos de parquet, baño completo con bañera, sector lavadero con termotanque y balcón. Estado excelente. Antigüedad 15 años. Apto crédito. Valor de venta USD 55.000.",
+  "feats": [
+   "Apto crédito",
+   "Balcón",
+   "Placard",
+   "Pisos de parquet",
+   "Lavadero",
+   "Termotanque",
+   "Al frente"
+  ],
+  "imgs": [
+   "assets/propiedades/rawson-545-2-piso/01.jpg",
+   "assets/propiedades/rawson-545-2-piso/02.jpg",
+   "assets/propiedades/rawson-545-2-piso/03.jpg",
+   "assets/propiedades/rawson-545-2-piso/04.jpg",
+   "assets/propiedades/rawson-545-2-piso/05.jpg",
+   "assets/propiedades/rawson-545-2-piso/06.jpg",
+   "assets/propiedades/rawson-545-2-piso/07.jpg",
+   "assets/propiedades/rawson-545-2-piso/08.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20venta%3A%20Departamento%202%20ambientes%20con%20balc%C3%B3n%20en%20venta%20en%20Merlo%20Sur%20%E2%80%93%20apto%20cr%C3%A9dito%20%28Rawson%20545%2C%202%C2%B0%20piso%2C%20entre%20Pte.%20Per%C3%B3n%20y%20Alberdi%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.671924,
+  "lng": -58.728724,
+  "approxLocation": true,
+  "hasLocation": true
+ },
+ {
   "id": "av-argentina-790",
   "title": "Dúplex 3 ambientes con balcón y terraza en alquiler en Merlo Sur",
   "addr": "Av. Argentina 790, 1° piso, entre Sarmiento y Pellegrini",
