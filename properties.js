@@ -2113,17 +2113,7 @@ window.MASSUCO_PROPERTIES = [
    "Contrato 2 años",
    "Ajuste ICL"
   ],
-  "imgs": [
-   "assets/propiedades/presidente-campora-1817/01.jpg",
-   "assets/propiedades/presidente-campora-1817/02.jpg",
-   "assets/propiedades/presidente-campora-1817/03.jpg",
-   "assets/propiedades/presidente-campora-1817/04.jpg",
-   "assets/propiedades/presidente-campora-1817/05.jpg",
-   "assets/propiedades/presidente-campora-1817/06.jpg",
-   "assets/propiedades/presidente-campora-1817/07.jpg",
-   "assets/propiedades/presidente-campora-1817/08.jpg",
-   "assets/propiedades/presidente-campora-1817/09.jpg"
-  ],
+  "imgs": ["assets/propiedades/presidente-campora-1817/01.jpg", "assets/propiedades/presidente-campora-1817/02.jpg", "assets/propiedades/presidente-campora-1817/03.jpg", "assets/propiedades/presidente-campora-1817/04.jpg", "assets/propiedades/presidente-campora-1817/05.jpg", "assets/propiedades/presidente-campora-1817/06.jpg", "assets/propiedades/presidente-campora-1817/07.jpg", "assets/propiedades/presidente-campora-1817/08.jpg", "assets/propiedades/presidente-campora-1817/09.jpg"],
   "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20PH%202%20ambientes%20con%20patio%20y%20lavadero%20en%20alquiler%20en%20Merlo%20Norte%20%28Presidente%20C%C3%A1mpora%201817%2C%20PB%20%E2%80%93%20entre%20Dorrego%20y%20Mariano%20Acosta%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.65859,
   "lng": -58.728245,
