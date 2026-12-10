@@ -179,16 +179,7 @@ window.MASSUCO_PROPERTIES = [
    "Termotanque",
    "Al frente"
   ],
-  "imgs": [
-   "assets/propiedades/rawson-545-2-piso/01.jpg",
-   "assets/propiedades/rawson-545-2-piso/02.jpg",
-   "assets/propiedades/rawson-545-2-piso/03.jpg",
-   "assets/propiedades/rawson-545-2-piso/04.jpg",
-   "assets/propiedades/rawson-545-2-piso/05.jpg",
-   "assets/propiedades/rawson-545-2-piso/06.jpg",
-   "assets/propiedades/rawson-545-2-piso/07.jpg",
-   "assets/propiedades/rawson-545-2-piso/08.jpg"
-  ],
+  "imgs": ["assets/propiedades/rawson-545-2-piso/01.jpg", "assets/propiedades/rawson-545-2-piso/02.jpg", "assets/propiedades/rawson-545-2-piso/03.jpg", "assets/propiedades/rawson-545-2-piso/04.jpg", "assets/propiedades/rawson-545-2-piso/05.jpg", "assets/propiedades/rawson-545-2-piso/06.jpg", "assets/propiedades/rawson-545-2-piso/07.jpg", "assets/propiedades/rawson-545-2-piso/08.jpg", "assets/propiedades/rawson-545-2-piso/09.jpg"],
   "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20venta%3A%20Departamento%202%20ambientes%20con%20balc%C3%B3n%20en%20venta%20en%20Merlo%20Sur%20%E2%80%93%20apto%20cr%C3%A9dito%20%28Rawson%20545%2C%202%C2%B0%20piso%2C%20entre%20Pte.%20Per%C3%B3n%20y%20Alberdi%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.671924,
   "lng": -58.728724,
