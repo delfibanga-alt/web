@@ -1702,7 +1702,7 @@ function sendContact(){
 // ════════════════════════════════════════════════════════════════════
 var VAC_DIR = 'assets/vacaciones/ana-del-mar/';
 var VAC_WA_BUY_MSG = '¡Hola! Me interesa comprar un departamento en el Complejo Ana del Mar, en Mar de las Pampas. ¿Me pasan valores y disponibilidad? ¡Gracias!';
-var VAC_WA_MSG = '¡Hola! Quería consultar disponibilidad y tarifas para el Complejo Ana del Mar. Nos gustaría ir del ___ al ___ y somos ___ personas. ¡Gracias!';
+var VAC_WA_MSG = '¡Hola! Quería consultar por los departamentos del Complejo Ana del Mar, en Mar de las Pampas. ¡Gracias!';
 var VAC_FOTOS = [
   ['pileta-exterior.jpg', 'Pileta descubierta con deck y reposeras'],
   ['pileta-cubierta.jpg', 'Pileta cubierta y climatizada'],
