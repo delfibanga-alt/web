@@ -216,6 +216,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "victoriano-loza-94",
+  "orden": 4,
   "title": "Departamento 2 ambientes a estrenar con cochera y balcón en Merlo Sur",
   "addr": "Victoriano Loza 94, esquina Callao (1° piso por escalera)",
   "loc": "Merlo Sur",
@@ -469,6 +470,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "scalabrini-ortiz-400",
+  "orden": 6,
   "title": "Departamento 2 ambientes con cochera en San Antonio de Padua",
   "addr": "Pte. Alfonsín 1487, esquina Scalabrini Ortiz (1° piso)",
   "loc": "San Antonio de Padua",
@@ -509,7 +511,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "av-argentina-1047",
-  "orden": 1,
+  "orden": 2,
   "title": "Departamento 2 ambientes con balcón en Av. Argentina",
   "addr": "Av. Argentina 1047, entre Avellaneda y Sarandí",
   "loc": "Merlo Sur",
@@ -558,7 +560,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "casa-terravista",
-  "orden": 2,
+  "orden": 1,
   "title": "Casa en venta en el exclusivo barrio Terravista",
   "addr": "Barrio cerrado Terravista",
   "loc": "Barrio cerrado",
@@ -627,7 +629,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "casa-terravista-hormigon",
-  "orden": 3,
+  "orden": 7,
   "title": "Casa en venta en Terravista con diseño en hormigón visto",
   "addr": "Barrio cerrado Terravista",
   "loc": "Barrio cerrado",
@@ -1780,7 +1782,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "almafuerte-3901",
-  "orden": 5,
+  "orden": 11,
   "title": "Casa 5 ambientes con piscina, parrilla y parque en Country Club Banco Provincia",
   "addr": "Almafuerte 3901, esquina Gorriti – Francisco Álvarez",
   "loc": "Barrio cerrado",
@@ -2543,6 +2545,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "bolivar-946",
+  "orden": 9,
   "title": "Excelente chalet moderno con pileta, galería con parrilla y 3 cocheras – Merlo Centro",
   "addr": "Bolívar 946",
   "loc": "Merlo Centro",
@@ -2664,7 +2667,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "25-de-mayo-635",
-  "orden": 4,
+  "orden": 5,
   "title": "Exclusiva casa a estrenar 650 m² con pileta, galería vidriada y master suite – Merlo Sur",
   "addr": "25 de Mayo 635",
   "loc": "Merlo Sur",
@@ -3026,7 +3029,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "oficina-bolivar-531",
-  "orden": 6,
+  "orden": 10,
   "title": "Amplia oficina 380 m² en 2° piso con ascensor en pleno Merlo Centro",
   "addr": "Bolívar 531, Merlo Centro — 2° piso completo",
   "loc": "Merlo Centro",
@@ -3327,7 +3330,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "pedro-noguera-595",
-  "orden": 8,
+  "orden": 12,
   "title": "Departamento moderno 2 ambientes con balcón al frente",
   "addr": "Pedro Noguera 595, esquina Corrientes — Piso 1",
   "loc": "San Antonio de Padua",
@@ -3376,7 +3379,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "o-higgins-457",
-  "orden": 7,
+  "orden": 8,
   "title": "Moderno departamento 3 ambientes apto crédito, súper luminoso",
   "addr": "O'Higgins 457, entre Independencia y Formosa — Piso 1",
   "loc": "Merlo Norte",
@@ -3523,6 +3526,7 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "victoriano-loza-1042",
+  "orden": 3,
   "title": "Casa de dos plantas en venta en Merlo Sur – Victoriano Loza 1042",
   "addr": "Victoriano Loza 1042, entre Bartolomé Mitre y 9 de Julio",
   "loc": "Merlo Sur",

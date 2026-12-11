@@ -213,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function(){
   safe(function(){ syncFilterUI(false); }, 'estado de filtros');
   safe(renderAll, 'listado de propiedades');
   safe(setupHeroStats, 'datos de la portada');
+  safe(fillOpCounts, 'cantidades de Comprar y Alquilar');
   safe(setupScrollSpy, 'sección activa en la navegación');
   safe(setupOwnerForm, 'formulario de propietarios');
   safe(setupWaFeedback, 'respuesta al tocar WhatsApp');
@@ -404,6 +405,15 @@ function heroCountUp(){
     requestAnimationFrame(step);
   });
 }
+// Portada: cuántas propiedades hay en venta y en alquiler (stock real)
+function fillOpCounts(){
+  var av = availableProps();
+  document.querySelectorAll('[data-op-count]').forEach(function(el){
+    var op = el.getAttribute('data-op-count');
+    var n = av.filter(function(p){ return p.op === op; }).length;
+    if(n) el.textContent = n + (op === 'sale' ? ' en venta' : ' en alquiler');
+  });
+}
 function setupHeroStats(){
   if(!document.getElementById('heroStats')) return;
   window.heroCountUp = heroCountUp;
@@ -495,13 +505,13 @@ function scoreMissingPhotos(pool){
 // sola y su lugar lo completa la elección automática de fotos lindas.
 var DESTACADAS = [
   ['casa-terravista', 1],
-  ['almafuerte-3901', 1],
+  ['victoriano-loza-1042', 1],
   ['salta-700', 20],
+  ['scalabrini-ortiz-400', 5],
   ['casa-terravista-hormigon', 1],
   ['dorrego-2844', 27],
-  ['j-diaz-de-solis-800', 17],
-  ['bolivar-946', 26],
-  ['o-higgins-457', 1]
+  ['victoriano-loza-94', 1],
+  ['bolivar-946', 26]
 ];
 function pickDestacadas(){
   var out = [];
@@ -565,7 +575,7 @@ function setupSpiralScroll(){
     var cap = (p.p.type || 'Propiedad') + ' · ' + zoneLabel(groupKey(p.p));
     return '<button type="button" class="spiral-card" data-i="'+i+'" onclick="openFicha(\''+p.p.id+'\')" aria-label="Ver '+esc(p.p.title)+'">'+
       '<img src="'+p.src+'" alt="" loading="lazy">'+
-      '<span class="sc-cap"><b>'+esc(cap)+'</b><small>Ver propiedad →</small></span></button>';
+      '<span class="sc-cap"><b>'+esc(cap)+'</b><small>'+(p.p.op==='rent'?'Alquiler':'Venta')+' · Ver propiedad →</small></span></button>';
   }).join('');
   spiralCards = Array.prototype.slice.call(cardsEl.querySelectorAll('.spiral-card'));
   var n = spiralCards.length;
@@ -800,6 +810,7 @@ function specsLine(p){
 }
 var lastFiltered = [];
 function renderAll(){
+  safe(fillOpCounts, 'cantidades de Comprar y Alquilar');
   var filtered = PROPERTIES.filter(function(p){ return matchesFilters(p); });
   lastFiltered = filtered;
   var total = availableProps().length;
@@ -1186,6 +1197,7 @@ function renderPropGrid(filtered){
     return '<article class="prop-card'+(avail?'':' inactive')+'" data-loc="'+esc(p.loc)+'" data-group="'+esc(groupKey(p))+'" tabindex="0" role="button" aria-label="Ver ficha de '+p.title.replace(/"/g,'&quot;')+'" '+
       'onclick="openFichaFromCard(this,\''+p.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openFichaFromCard(this,\''+p.id+'\');}">'+
       '<div class="pc-ph"><span class="pc-ob" style="background:'+obBg+';">'+obText+'</span><img src="'+p.imgs[0]+'" alt="" loading="lazy" decoding="async">'+
+        (avail && diferencial(p) ? '<span class="pc-dif">'+esc(diferencial(p))+'</span>' : '')+
         '<span class="pc-cta" aria-hidden="true">Ver propiedad <i>→</i></span>'+
       '</div>'+
       '<div class="pc-body">'+
@@ -1199,6 +1211,23 @@ function renderPropGrid(filtered){
     '</article>';
   }).join('');
   safe(observePropCards, 'entrada escalonada de las tarjetas');
+}
+// Diferencial concreto de cada tarjeta: sale de sus características reales
+// ("feats"), eligiendo la que más vende según esta prioridad.
+var DIF_RULES = [
+  [/piscina|pileta/i, '🏊'], [/a estrenar/i, '✨'], [/country|barrio cerrado/i, '🌳'],
+  [/vista|terraza|solarium/i, '☀️'], [/quincho|parrilla/i, '🔥'], [/parque|jard[ií]n/i, '🌿'],
+  [/hidromasaje|jacuzzi|suite/i, '🛁'], [/balc[oó]n/i, '🌤️'], [/cochera|garage/i, '🚗'],
+  [/m² cubiertos|planta libre|naves?|lote/i, '📐'], [/luminoso|al frente|guardilla/i, '💡']
+];
+function diferencial(p){
+  var feats = (p.feats || []).filter(function(f){ return !/contrato|ajuste|apto cr[eé]dito|acepta|no apto|gas natural/i.test(f); });
+  for(var r = 0; r < DIF_RULES.length; r++){
+    for(var i = 0; i < feats.length; i++){
+      if(DIF_RULES[r][0].test(feats[i])) return DIF_RULES[r][1] + ' ' + feats[i];
+    }
+  }
+  return feats[0] || '';
 }
 function openFichaFromCard(card, id){
   // Respuesta inmediata al toque/clic y la ficha abre sin esperar.
@@ -1633,6 +1662,7 @@ function sendContact(){
 //  se oculta sola. El mensaje de WhatsApp está en VAC_WA_MSG.
 // ════════════════════════════════════════════════════════════════════
 var VAC_DIR = 'assets/vacaciones/ana-del-mar/';
+var VAC_WA_BUY_MSG = '¡Hola! Me interesa comprar un departamento en el Complejo Ana del Mar, en Mar de las Pampas. ¿Me pasan valores y disponibilidad? ¡Gracias!';
 var VAC_WA_MSG = '¡Hola! Quería consultar disponibilidad y tarifas para el Complejo Ana del Mar. Nos gustaría ir del ___ al ___ y somos ___ personas. ¡Gracias!';
 var VAC_FOTOS = [
   ['pileta-exterior.jpg', 'Pileta descubierta con deck y reposeras'],
@@ -1644,7 +1674,7 @@ var VAC_FOTOS = [
   ['barra-desayuno.jpg', 'Barra de desayuno'],
   ['cocina.jpg', 'Cocina equipada'],
   ['cocina-barra.jpg', 'Cocina y barra'],
-  ['dormitorio-principal.jpg', 'Dormitorio principal con sommier'],
+  ['dormitorio-principal.jpg', 'Dormitorio principal con sommier queen size'],
   ['dormitorio-principal-placard.jpg', 'Dormitorio principal con placard'],
   ['segundo-dormitorio.jpg', 'Segundo dormitorio con dos sommiers de una plaza'],
   ['bano.jpg', 'Baño completo'],
@@ -1659,7 +1689,9 @@ var VAC_FOTOS = [
 function setupVacaciones(){
   var href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(VAC_WA_MSG);
   document.querySelectorAll('[data-vac-wa]').forEach(function(a){ a.href = href; });
-  ['.vac-title','.vac-lead','.vac-wa','.vac-kicker'].forEach(function(s, i){
+  var hrefBuy = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(VAC_WA_BUY_MSG);
+  document.querySelectorAll('[data-vac-buy]').forEach(function(a){ a.href = hrefBuy; });
+  ['.vac-title','.vac-lead','.vac-chips','.vac-wa','.vac-buy','.vac-kicker'].forEach(function(s, i){
     var el = document.querySelector(s); if(el){ el.classList.add('reveal'); el.style.setProperty('--rd', (i * .08) + 's'); }
   });
   document.querySelectorAll('.vac-facts > li').forEach(function(li, i){ li.style.setProperty('--rd', (i * .07) + 's'); });

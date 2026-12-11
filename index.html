@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261210u">
+<link rel="stylesheet" href="styles.css?v=20261211a">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -49,7 +49,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
       <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;">Inicio</a>
       <a href="#propiedades" data-sec="propiedades" onclick="goTo('propiedades');return false;">Propiedades</a>
       <a href="#servicios" data-sec="servicios" onclick="goTo('servicios');return false;">Servicios</a>
-      <a href="#vacaciones" data-sec="vacaciones" onclick="goTo('vacaciones');return false;">Vacaciones</a>
+      <a href="#vacaciones" data-sec="vacaciones" class="nav-costa" onclick="goTo('vacaciones');return false;">Costa Atlántica</a>
       <a href="#nosotros" data-sec="nosotros" onclick="goTo('nosotros');return false;">Nosotros</a>
       <a href="#propietarios" data-sec="propietarios" onclick="goTo('propietarios');return false;">Propietarios</a>
       <a href="#contacto" data-sec="contacto" onclick="goTo('contacto');return false;">Contacto</a>
@@ -92,15 +92,15 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   <div class="hero-inner">
     <div class="hero-copy">
       <h1 class="hero-title">Encontrar tu próximo lugar empieza por saber <span class="nb">en quién confiar.</span></h1>
-      <div class="hero-main">
-        <a href="#propiedades" class="btn-props" onclick="verTodas();return false;">Ver propiedades disponibles <span class="bp-arr" aria-hidden="true">→</span></a>
-        <a class="btn-wa hm-wa" aria-label="Escribinos por WhatsApp" href="https://wa.me/5491160931103?text=Hola%2C%20quisiera%20consultar%20sobre%20propiedades%20disponibles." target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="hm-wa-t">WhatsApp</span></a>
+      <p class="hero-lead">Casas, departamentos y locales en Merlo y alrededores, y departamentos en la Costa Atlántica. ¿Qué estás buscando?</p>
+      <div class="hero-pick" role="group" aria-label="¿Qué estás buscando?">
+        <button type="button" class="hero-op hp-tile" data-op="sale" aria-pressed="false" onclick="verCatalogo({op:'sale'}, this)"><span class="op-ic" aria-hidden="true">🏠</span><span class="hp-t"><b>Comprar</b><small data-op-count="sale">Propiedades en venta</small></span><i aria-hidden="true">→</i></button>
+        <button type="button" class="hero-op hp-tile" data-op="rent" aria-pressed="false" onclick="verCatalogo({op:'rent'}, this)"><span class="op-ic" aria-hidden="true">🔑</span><span class="hp-t"><b>Alquilar</b><small data-op-count="rent">Propiedades en alquiler</small></span><i aria-hidden="true">→</i></button>
+        <a class="hp-tile hp-costa" href="#vacaciones" onclick="goTo('vacaciones');return false;"><span class="op-ic" aria-hidden="true">🌊</span><span class="hp-t"><b>Costa Atlántica</b><small>Mar de las Pampas</small></span><i aria-hidden="true">→</i></a>
       </div>
-      <div class="hero-ctas" role="group" aria-label="O buscá directo">
-        <span class="hc-lbl">o buscá directo:</span>
-        <button class="hero-op hc-chip" data-op="sale" aria-pressed="false" onclick="verCatalogo({op:'sale'}, this)"><span class="op-ic" aria-hidden="true">🏠</span>Comprar</button>
-        <button class="hero-op hc-chip" data-op="rent" aria-pressed="false" onclick="verCatalogo({op:'rent'}, this)"><span class="op-ic" aria-hidden="true">🔑</span>Alquilar</button>
+      <div class="hero-links">
+        <a href="#propiedades" class="hero-all" onclick="verTodas();return false;">Ver todas las propiedades <span aria-hidden="true">→</span></a>
+        <a class="hero-wa" href="https://wa.me/5491160931103?text=Hola%2C%20quisiera%20consultar%20sobre%20propiedades%20disponibles." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultanos por WhatsApp</a>
       </div>
       <div class="hero-second">
         <div class="hero-stats" id="heroStats">
@@ -112,6 +112,10 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
         </div>
       </div>
     </div>
+    <a class="hero-photo" href="?prop=casa-terravista" onclick="openFicha('casa-terravista');return false;" aria-label="Ver la casa en venta en el barrio cerrado Terravista">
+      <img src="assets/casa-terravista/01.jpg" alt="Casa moderna en venta en el barrio cerrado Terravista, con parque y cielo despejado" width="1122" height="1402" fetchpriority="high" decoding="async">
+      <span class="hp-cap"><span class="hp-tag">Destacada · Venta</span><b>Casa en Terravista</b><span class="hp-sub">Barrio cerrado · Piscina 32 m²</span><span class="hp-go">Ver propiedad <i aria-hidden="true">→</i></span></span>
+    </a>
     
   </div>
 </section>
@@ -185,12 +189,13 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 <section class="vac-teaser-sec" aria-labelledby="vacTeaserT">
   <div class="wrap">
     <a class="vac-teaser reveal" href="#vacaciones" onclick="goTo('vacaciones');return false;">
-      <div class="vt-photo"><img src="assets/vacaciones/ana-del-mar/balcon-vista-verde.jpg" alt="Balcón de un departamento del Complejo Ana del Mar con vista a los árboles" loading="lazy" width="1280" height="960"></div>
+      <div class="vt-photo"><img src="assets/vacaciones/ana-del-mar/pileta-exterior.jpg" alt="Pileta descubierta del Complejo Ana del Mar, en Mar de las Pampas, entre árboles" loading="lazy" width="2000" height="1500"></div>
       <div class="vt-body">
-        <span class="section-tag">· Vacaciones · Complejo Ana del Mar ·</span>
-        <h2 class="vt-title" id="vacTeaserT">Unos días para bajar un cambio</h2>
-        <p class="vt-text">Departamentos para hasta 6 personas, dos piletas y la playa a 250 metros.</p>
-        <span class="btn-red vt-btn">Conocé Ana del Mar <span aria-hidden="true">→</span></span>
+        <span class="vt-tag">🌊 Costa Atlántica · Mar de las Pampas</span>
+        <h2 class="vt-title" id="vacTeaserT">Departamentos en alquiler y venta</h2>
+        <p class="vt-text">En el complejo Ana del Mar, a 250 m de la playa: dos piletas, parrilla individual, cochera en subsuelo y ropa blanca. Para hasta 6 personas.</p>
+        <span class="vt-chips"><span>🏖️ Alquiler temporario</span><span>🏷️ Venta</span></span>
+        <span class="btn-red vt-btn">Ver los departamentos <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </div>
@@ -233,7 +238,9 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
       <span class="vac-kicker">Mar de las Pampas · Las Gaviotas</span>
       <h2 class="vac-title" id="vacTitle">Departamentos en alquiler y venta</h2>
       <p class="vac-lead">Dentro del complejo Ana del Mar, a 250 m de la playa. Cada departamento tiene parrilla individual, cochera en el subsuelo y baulera propia.</p>
-      <a class="btn-wa vac-wa" data-vac-wa href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar disponibilidad</a>
+      <div class="vac-chips"><span>📍 Las Gaviotas, Mar de las Pampas</span><span>🏖️ Alquiler temporario</span><span>🏷️ Venta</span></div>
+      <a class="btn-wa vac-wa" data-vac-wa href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar alquiler</a>
+      <a class="btn-glass vac-buy" data-vac-buy href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar por la compra</a>
     </div>
   </div>
 
@@ -300,8 +307,8 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
     <div class="vac-end reveal">
       <div>
-        <div class="vac-end-tag">¿Ya tenés fechas?</div>
-        <div class="vac-end-title">Escribinos y te pasamos disponibilidad y tarifas.</div>
+        <div class="vac-end-tag">¿Querés conocerlo?</div>
+        <div class="vac-end-title">Escribinos y te pasamos disponibilidad, tarifas o valores de venta.</div>
       </div>
       <a class="btn-wa" data-vac-wa href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar disponibilidad</a>
     </div>
@@ -632,7 +639,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261210u"></script>
-<script src="app.js?v=20261210u"></script>
+<script src="fotos-lindas.js?v=20261211a"></script>
+<script src="app.js?v=20261211a"></script>
 </body>
 </html>

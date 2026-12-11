@@ -960,3 +960,91 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 
 /* Costa Atlántica: dos carteles juntos */
 .vp-copy .vac-badge{margin-right:8px;margin-top:12px;}
+
+/* ═══════ REDISEÑO 2026-12 · Portada vidriera ═══════ */
+.hero-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:rgba(255,255,255,.82);max-width:540px;margin:-12px 0 24px;}
+.hero-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;}
+.hp-tile{display:flex;align-items:center;gap:10px;min-height:68px;padding:12px 14px;border-radius:18px;text-align:left;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;font:inherit;text-decoration:none;
+  transition:background .25s,border-color .25s,transform .25s var(--ease),box-shadow .3s var(--ease);-webkit-tap-highlight-color:transparent;}
+.hp-tile .op-ic{font-size:22px;flex-shrink:0;}
+.hp-t{display:flex;flex-direction:column;min-width:0;flex:1;}
+.hp-t b{font-size:16px;font-weight:800;letter-spacing:-.01em;}
+.hp-t small{font-size:12px;color:rgba(255,255,255,.72);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hp-tile i{font-style:normal;font-weight:800;opacity:.7;transition:transform .25s var(--ease),opacity .25s;}
+.hp-costa{background:linear-gradient(135deg,rgba(217,4,41,.9),rgba(176,6,40,.9));border-color:rgba(255,255,255,.35);}
+@media(hover:hover){
+  .hp-tile:hover{background:rgba(255,255,255,.16);border-color:#fff;transform:translateY(-3px);box-shadow:0 14px 30px rgba(3,8,30,.35);}
+  .hp-costa:hover{background:linear-gradient(135deg,#e1072f,#b80629);}
+  .hp-tile:hover i{transform:translateX(4px);opacity:1;}
+}
+.hp-tile:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.hp-tile.hero-op[aria-pressed="true"]{background:#fff;color:var(--deep);}
+.hp-tile.hero-op[aria-pressed="true"] small{color:rgba(21,41,112,.7);}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:18px;}
+.hero-links .hero-all{margin-top:0;}
+.hero-wa{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;opacity:.9;}
+.hero-wa svg{width:17px;height:17px;fill:#25D366;}
+.hero-wa:hover{opacity:1;text-decoration:underline;text-underline-offset:3px;}
+
+/* Foto protagonista */
+.hero-photo{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.2s var(--ease);}
+.hp-cap{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:2px;padding:14px 16px;border-radius:16px;
+  background:rgba(10,20,60,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);}
+.hp-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#ffd1d8;}
+.hp-cap b{font-size:19px;font-weight:800;letter-spacing:-.01em;}
+.hp-sub{font-size:13px;color:rgba(255,255,255,.8);}
+.hp-go{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--deep);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;}
+.hp-go i{font-style:normal;display:inline-block;transition:transform .25s var(--ease);}
+@media(hover:hover){.hero-photo:hover img{transform:scale(1.04);}.hero-photo:hover .hp-go i{transform:translateX(4px);}}
+.intro-on .hero-photo{opacity:0;}
+.hero-photo{transition:opacity .6s .15s;}
+
+@media(min-width:900px){
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center;}
+  .hero-photo{border-radius:28px;aspect-ratio:4/5;max-height:min(calc(100svh - var(--hdr-h) - 96px),720px);width:100%;justify-self:end;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);}
+  .hero-title{font-size:clamp(36px,4vw,58px);}
+}
+@media(max-width:899px){
+  .hero-inner{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;}
+  .hero-photo{position:absolute;inset:0;z-index:-1;}
+  .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,80,.15) 0%,rgba(13,26,80,.35) 30%,rgba(13,26,80,.88) 58%,rgba(13,26,80,.97) 100%);}
+  .hero-photo img{object-position:50% 62%;height:54%;}
+  .hp-cap{left:auto;right:12px;top:12px;bottom:auto;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;z-index:2;}
+  .hp-cap b{font-size:13px;}
+  .hp-tag,.hp-sub{display:none;}
+  .hp-go{position:static;padding:4px 10px;font-size:12px;}
+  .hero-copy{max-width:none;padding-top:34vh;}
+}
+@media(max-width:599px){
+  .hero-pick{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hp-costa{grid-column:1/-1;}
+  .hp-tile{min-height:60px;padding:10px 12px;}
+  .hero-lead{font-size:15px;margin:-8px 0 18px;}
+  .hero-copy{padding-top:36vh;}
+  .hero-title{font-size:clamp(30px,8.6vw,38px);}
+}
+@media (prefers-reduced-motion: reduce){.hero-photo img,.hp-tile{transition:none;}}
+
+.hdr-nav a{white-space:nowrap;}
+@media(max-width:1240px){.hdr-nav a{padding:9px 9px;font-size:13px;}}
+.hp-t small{white-space:normal;}
+
+/* ═══════ REDISEÑO 2026-12 · Costa Atlántica ═══════ */
+.vt-tag{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;}
+.vt-chips,.vac-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.vt-chips span{background:rgba(31,58,147,.08);color:var(--blue);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;}
+.vac-chips{margin:14px 0 22px;}
+.vac-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.vac-buy{margin-left:10px;text-decoration:none;}
+.vac-buy svg{width:16px;height:16px;}
+@media(max-width:599px){.vac-buy{margin:10px 0 0;}.vac-hero-inner .btn-wa,.vac-buy{width:100%;justify-content:center;}}
+
+/* ═══════ REDISEÑO 2026-12 · Tarjetas ═══════ */
+.pc-ph img{object-position:50% 62%;}
+.pc-dif{position:absolute;z-index:2;left:10px;bottom:10px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(255,255,255,.94);color:var(--deep);font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(10,20,60,.18);transition:opacity .3s;}
+@media(hover:hover){.prop-card:hover .pc-dif{opacity:0;}}
+.pc-price{font-size:clamp(19px,1.6vw,22px);}
