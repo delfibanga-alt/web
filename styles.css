@@ -6,7 +6,7 @@
    Colores y tipografías: variables acá abajo, en :root.
    ════════════════════════════════════════════════════════════════ */
 *{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+html{-webkit-text-size-adjust:100%;}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--warm);color:var(--ink);min-height:100vh;overflow-x:hidden;}
 :root{
   /* Colores del logo (fuente única). El resto de las variables derivan de acá. */
@@ -1034,3 +1034,20 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 @media(min-width:600px){.hero-pick{max-width:720px;}.hp-t b{white-space:nowrap;}}
 /* Celular: WhatsApp queda en el botón flotante, no en el encabezado */
 @media(max-width:620px){.hdr-wa-btn{display:none;}}
+/* ═══ Vistas: cada opción del menú muestra solo su sección ═══ */
+main > [data-view][hidden]{display:none !important;}
+.mobile-menu a.active{background:var(--smoke);color:var(--blue);}
+.spiral-landing{pointer-events:none;}
+.spiral-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;background:var(--brand-blue,#1d2f8f);color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(20,30,90,.22);transition:transform .2s,box-shadow .2s;}
+@media(hover:hover){.spiral-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,30,90,.28);}}
+/* Filtros de Propiedades: fáciles de tocar y con el activo bien claro */
+.type-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px -6px rgba(31,58,147,.55);}
+@media(max-width:620px){
+  .props-panel{padding-top:36px;}
+  .tabs-row{width:100%;}
+  .tabs-row .tab{flex:1 1 0;min-height:44px;font-size:14.5px;}
+  .type-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:8px;}
+  .type-chip{min-height:42px;padding:9px 14px;font-size:14px;}
+  .f-select{min-height:44px;}
+  .f-apto{min-height:44px;}
+}

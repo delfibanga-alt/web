@@ -61,7 +61,6 @@ function introEnd(){
   var d = document.documentElement;
   INTRO.anims.forEach(function(a){ try{ a.cancel(); }catch(e){} });
   d.classList.remove('intro-on');
-  if('scrollRestoration' in history) history.scrollRestoration = 'auto';
   if(REDUCE_MOTION) return;
   // Encabezado y portada aparecen; los botones ya responden.
   var fade = function(el, delay){ if(el && el.animate) el.animate([{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:420, delay:delay, easing:'cubic-bezier(.22,.8,.3,1)', fill:'backwards'}); };
@@ -214,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function(){
   safe(renderAll, 'listado de propiedades');
   safe(setupHeroStats, 'datos de la portada');
   safe(fillOpCounts, 'cantidades de Comprar y Alquilar');
-  safe(setupScrollSpy, 'sección activa en la navegación');
+  safe(setupViews, 'vistas por sección');
   safe(setupOwnerForm, 'formulario de propietarios');
   safe(setupWaFeedback, 'respuesta al tocar WhatsApp');
   safe(setupServices, 'servicios');
@@ -239,18 +238,109 @@ function fillSelect(sel, items){
   });
 }
 
-// ── Ir a una sección del menú: un solo recorrido, sin rebote ──
-// Antes había dos movimientos: el menú del celular vive dentro del
-// encabezado fijo y, al cerrarse con animación, toda la página subía
-// mientras el scroll suave ya estaba en marcha; después, unas
-// «correcciones» con más scroll suave volvían a moverla. Ahora:
-//  1) el menú del celular se cierra al instante antes de medir;
-//  2) un único desplazamiento animado que recalcula el destino en cada
-//     cuadro (si una foto carga y corre la sección, lo sigue sin rebote);
-//  3) al llegar, si algo de arriba cambia de alto, la sección se
-//     mantiene quieta en su lugar (ajuste invisible, sin animación).
-// Tocar la pantalla, la ruedita o el teclado lo cancela, y otra opción
-// del menú reemplaza a la anterior: siempre gana la última.
+// ════════════════════════════════════════════════════════════════════
+//  VISTAS — cada opción del menú abre su propio contenido
+//  La página tiene un solo HTML, pero cada sección de <main> pertenece a
+//  una vista (atributo data-view). Se muestra solo la vista elegida, así
+//  el scroll recorre únicamente esa sección hasta el pie (antes, al bajar
+//  por Propiedades se terminaba en Costa Atlántica). Encabezado, pie y
+//  WhatsApp son comunes.
+//  · URL: massuco.com.ar/#propiedades, #vacaciones, etc. (Inicio sin #).
+//  · Atrás / Adelante del navegador vuelven a la vista anterior con sus
+//    filtros y el punto del listado donde estaba la persona.
+//  · Al abrir una vista nueva arranca desde arriba, en un solo paso.
+// ════════════════════════════════════════════════════════════════════
+var VIEWS = ['inicio','propiedades','servicios','vacaciones','nosotros','propietarios','contacto'];
+var curView = null;
+function viewOf(id){
+  if(VIEWS.indexOf(id) !== -1) return id;
+  var el = document.getElementById(id);
+  var sec = el && el.closest('[data-view]');
+  return sec ? sec.dataset.view : null;
+}
+function viewFromUrl(){
+  var h = (location.hash || '').replace('#', '');
+  return (h && viewOf(h)) || 'inicio';
+}
+function markNav(v){
+  document.querySelectorAll('#hdrNav a[data-sec]').forEach(function(a){
+    var on = a.dataset.sec === v;
+    a.classList.toggle('active', on);
+    if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('#mobileMenu a[data-sec]').forEach(function(a){
+    a.classList.toggle('active', a.dataset.sec === v);
+  });
+}
+function applyView(v){
+  curView = v;
+  document.body.setAttribute('data-view', v);
+  document.querySelectorAll('main > [data-view]').forEach(function(sec){
+    sec.hidden = sec.dataset.view !== v;
+  });
+  markNav(v);
+  // Lo que mide su lugar en la página (espiral, pestañas, mapa) se recalcula.
+  window.dispatchEvent(new Event('resize'));
+  if(v === 'propiedades' && window.MAP && MAP.map) setTimeout(function(){ MAP.map.invalidateSize(); }, 60);
+}
+// Guarda en la entrada actual del historial dónde estaba la persona.
+function rememberPos(){
+  if(!history.replaceState || !curView) return;
+  var st = Object.assign({}, history.state || {}, {view: curView, y: Math.round(window.pageYOffset)});
+  if(curView === 'propiedades') st.f = JSON.stringify(state);
+  try{ history.replaceState(st, '', location.href); }catch(e){}
+}
+function viewUrl(v){ return location.pathname + (v === 'inicio' ? '' : '#' + v); }
+// Abre una vista desde arriba. Si ya estaba abierta, sube al comienzo
+// con un único desplazamiento suave.
+function showView(v){
+  closeMenuNow();
+  if(v === curView){ smoothScrollTo(function(){ return 0; }); return; }
+  rememberPos();
+  try{ history.pushState({view: v, y: 0}, '', viewUrl(v)); }catch(e){}
+  _goTok++;
+  applyView(v);
+  _scrollNow(0);
+  var main = document.getElementById('contenido');
+  if(main && main.animate && !REDUCE_MOTION) main.animate([{opacity:0},{opacity:1}], {duration:220, easing:'ease-out'});
+}
+// Atrás / Adelante: vuelve a la vista con sus filtros y su posición.
+window.addEventListener('popstate', function(){
+  if(new URLSearchParams(location.search).get('prop')) return; // lo maneja la ficha
+  var st = history.state || {};
+  var v = st.view || viewFromUrl();
+  if(v === curView) return; // por ejemplo, al cerrar una ficha: nada se mueve
+  closeMenuNow();
+  _goTok++;
+  if(v === 'propiedades' && st.f){
+    try{
+      state = Object.assign({}, DEFAULT_STATE, JSON.parse(st.f));
+      syncFilterUI(false); renderAll();
+    }catch(e){}
+  }
+  applyView(v);
+  var y = st.y || 0;
+  _scrollNow(y);
+  requestAnimationFrame(function(){ _scrollNow(y); });
+});
+function setupViews(){
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var v = viewFromUrl();
+  applyView(v);
+  try{ history.replaceState(Object.assign({}, history.state || {}, {view: v}), '', location.href); }catch(e){}
+  var h = (location.hash || '').replace('#', '');
+  if(h && h !== v && document.getElementById(h)){ setTimeout(function(){ goTo(h); }, 300); return; }
+  // Un link con #seccion hace que el navegador baje solo hasta el ancla:
+  // la vista abre desde arriba.
+  _scrollNow(0);
+  window.addEventListener('load', function(){ if(window.pageYOffset < 300) _scrollNow(0); }, {once:true});
+}
+
+// ── Desplazamiento dentro de la vista: un solo recorrido, sin rebote ──
+// El menú del celular se cierra al instante antes de medir; el destino
+// se recalcula en cada cuadro (si una foto carga, lo sigue sin rebotar)
+// y al llegar la posición se sostiene un momento sin animación. Tocar,
+// la ruedita o el teclado lo cancelan; siempre gana la última opción.
 function goToTarget(el){
   var header = document.querySelector('header');
   var menu = document.getElementById('mobileMenu');
@@ -269,14 +359,19 @@ function closeMenuNow(){
 }
 var _goTok = 0;
 function _scrollNow(y){
-  var h = document.documentElement, prev = h.style.scrollBehavior;
-  h.style.scrollBehavior = 'auto';
-  window.scrollTo(0, y);
-  h.style.scrollBehavior = prev;
+  try{ window.scrollTo({top: y, left: 0, behavior: 'instant'}); }
+  catch(e){ window.scrollTo(0, y); }
 }
+// Ir a una opción del menú (o a un bloque dentro de una vista).
 function goTo(id){
+  var v = viewOf(id);
+  if(!v) return;
+  if(id === v){ showView(v); return; }
+  if(v !== curView) showView(v);
   var el = document.getElementById(id);
-  if(!el) return;
+  if(el) smoothScrollTo(function(){ return goToTarget(el); });
+}
+function smoothScrollTo(getY){
   closeMenuNow();
   var tok = ++_goTok;
   var cancelled = false;
@@ -288,7 +383,7 @@ function goTo(id){
   }
   function alive(){ return !cancelled && tok === _goTok; }
   var y0 = window.pageYOffset;
-  var dist = Math.abs(goToTarget(el) - y0);
+  var dist = Math.abs(getY() - y0);
   var dur = REDUCE_MOTION ? 0 : Math.min(900, Math.max(380, 280 + dist * 0.12));
   var t0 = null;
   function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
@@ -296,21 +391,18 @@ function goTo(id){
     if(!alive()) return;
     if(t0 === null) t0 = now;
     var k = dur ? Math.min(1, (now - t0) / dur) : 1;
-    _scrollNow(Math.round(y0 + (goToTarget(el) - y0) * ease(k)));
+    _scrollNow(Math.round(y0 + (getY() - y0) * ease(k)));
     if(k < 1) requestAnimationFrame(step);
     else hold(now);
   }
-  // Al llegar: durante un momento la sección queda fija aunque carguen
-  // fotos más arriba (sin animar: la persona no ve ningún salto).
   function hold(start){
     (function h(now){
       if(!alive()) return;
-      var t = goToTarget(el);
+      var t = getY();
       if(Math.abs(window.pageYOffset - t) > 1) _scrollNow(t);
       if(now - start < 1500) requestAnimationFrame(h); else off();
     })(start);
   }
-  // Se escucha un instante después para no tomar el propio toque del menú.
   setTimeout(function(){
     if(!alive()) return;
     window.addEventListener('wheel', cancel, {passive:true});
@@ -337,21 +429,21 @@ function verCatalogo(opts, btn){
   syncFilterUI(true);
   renderAll();
   // En celular el mapa ocupa mucho alto: bajamos directo al catálogo.
-  goTo(window.innerWidth <= 980 ? 'catalogo' : 'propiedades');
+  goTo('propiedades');
 }
 // Menú «Countries y barrios cerrados»: catálogo con ese filtro ya marcado.
 function verCountries(){
   state = Object.assign({}, DEFAULT_STATE, {bc:true});
   syncFilterUI(true);
   renderAnimated();
-  goTo(window.innerWidth <= 980 ? 'catalogo' : 'propiedades');
+  goTo('propiedades');
 }
 // «Ver todas las propiedades»: catálogo completo, sin filtros.
 function verTodas(){
   state = Object.assign({}, DEFAULT_STATE);
   syncFilterUI(true);
   renderAnimated();
-  goTo(window.innerWidth <= 980 ? 'catalogo' : 'propiedades');
+  goTo('propiedades');
 }
 
 // ── Parallax suave de la foto de portada: se mueve más lento que el
@@ -645,7 +737,7 @@ function setupSpiralScroll(){
     // suave y aparece el cartel de llegada.
     var fadeOut = progress > 0.82 ? Math.min(1, (progress - 0.82) / 0.16) : 0;
     cardsEl.style.opacity = (1 - fadeOut).toFixed(2);
-    if(landing) landing.style.opacity = fadeOut.toFixed(2);
+    if(landing){ landing.style.opacity = fadeOut.toFixed(2); landing.style.visibility = fadeOut > 0.05 ? 'visible' : 'hidden'; }
   }
   function onScroll(){
     if(!spiralTicking){ spiralTicking = true; requestAnimationFrame(render); }
@@ -1410,8 +1502,9 @@ function openFicha(id, fromLoad){
   var closeBtn = ov.querySelector('.ficha-close');
   if(closeBtn) closeBtn.focus({preventScroll:true});
   if(!fromLoad){
-    var url = location.pathname + '?prop=' + id;
-    history.pushState({prop:id}, '', url);
+    rememberPos();
+    var url = location.pathname + '?prop=' + id + location.hash;
+    history.pushState({prop:id, view:curView}, '', url);
   }
 }
 function priceRows(p){
@@ -1601,7 +1694,7 @@ function closeFicha(skipHistory){
   if(fichaOpener && document.contains(fichaOpener) && fichaOpener.focus){ fichaOpener.focus({preventScroll:true}); }
   fichaOpener = null;
   if(!skipHistory && location.search.indexOf('prop=') !== -1){
-    history.pushState({}, '', location.pathname);
+    history.pushState({view:curView}, '', viewUrl(curView || 'inicio'));
   }
 }
 function shareFicha(id){

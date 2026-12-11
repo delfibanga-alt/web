@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261211h">
+<link rel="stylesheet" href="styles.css?v=20261211j">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -120,14 +120,14 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-inner">
-      <a href="#inicio" onclick="goTo('inicio');toggleMenu(false);return false;">Inicio</a>
-      <a href="#propiedades" onclick="verTodas();toggleMenu(false);return false;">Propiedades</a>
-      <a href="#propiedades" class="mm-bc" onclick="verCountries();toggleMenu(false);return false;">🌳 Countries y barrios cerrados</a>
-      <a href="#servicios" onclick="goTo('servicios');toggleMenu(false);return false;">Servicios</a>
-      <a href="#vacaciones" class="mm-vac" onclick="goTo('vacaciones');toggleMenu(false);return false;">🌊 Costa Atlántica</a>
-      <a href="#nosotros" onclick="goTo('nosotros');toggleMenu(false);return false;">Nosotros</a>
-      <a href="#propietarios" onclick="goTo('propietarios');toggleMenu(false);return false;">Propietarios</a>
-      <a href="#contacto" onclick="goTo('contacto');toggleMenu(false);return false;">Contacto</a>
+      <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;">Inicio</a>
+      <a href="#propiedades" data-sec="propiedades" onclick="verTodas();return false;">Propiedades</a>
+      <a href="#propiedades" class="mm-bc" onclick="verCountries();return false;">🌳 Countries y barrios cerrados</a>
+      <a href="#servicios" data-sec="servicios" onclick="goTo('servicios');return false;">Servicios</a>
+      <a href="#vacaciones" class="mm-vac" data-sec="vacaciones" onclick="goTo('vacaciones');return false;">🌊 Costa Atlántica</a>
+      <a href="#nosotros" data-sec="nosotros" onclick="goTo('nosotros');return false;">Nosotros</a>
+      <a href="#propietarios" data-sec="propietarios" onclick="goTo('propietarios');return false;">Propietarios</a>
+      <a href="#contacto" data-sec="contacto" onclick="goTo('contacto');return false;">Contacto</a>
       <a href="#" class="mm-owner" onclick="toggleMenu(false);openOwner(this);return false;">🏡 Quiero vender o alquilar mi propiedad</a>
       <a href="#" onclick="openTasacion();toggleMenu(false);return false;" style="color:var(--red);font-weight:700;">📋 Solicitar tasación</a>
       <a href="https://wa.me/5491160931103" target="_blank" rel="noopener noreferrer" style="color:var(--wa-text);">💬 WhatsApp</a>
@@ -138,7 +138,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 <main id="contenido">
 
 <!-- ═══════════ 1. INICIO — entrar por las propiedades ═══════════ -->
-<section class="hero" id="inicio">
+<section class="hero" id="inicio" data-view="inicio">
   <!-- Portada: azul de la marca, limpia, con un brillo suave que se mueve lento. -->
   <div class="hero-bg" aria-hidden="true"><span class="hb-glow"></span></div>
   <div class="hero-inner">
@@ -171,18 +171,18 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
      acercan y se alejan en un espiral 3D (inspirado en Aluna), breve,
      hasta llegar al buscador. Decorativa: se omite con prefers-reduced-
      motion, donde queda solo el cartel de llegada. -->
-<section class="spiral-scroll" id="spiralScroll" aria-label="Propiedades destacadas">
+<section class="spiral-scroll" id="spiralScroll" data-view="inicio" aria-label="Propiedades destacadas">
   <div class="spiral-stage">
     <div class="spiral-head"><span class="plan-tag">Propiedades destacadas</span></div>
     <div class="spiral-cards" id="spiralCards"></div>
     <div class="spiral-landing">
-      <span class="plan-tag">Buscá tu próxima propiedad ↓</span>
+      <button type="button" class="spiral-cta" onclick="verTodas()">Ver todas las propiedades →</button>
     </div>
   </div>
 </section>
 
 <!-- ═══════════ 2. PROPIEDADES — catálogo único con filtros ═══════════ -->
-<section class="section props-panel" id="propiedades">
+<section class="section props-panel" id="propiedades" data-view="propiedades">
   <div class="wrap">
     <div class="section-tag">· Explorá por zona ·</div>
     <div class="props-head">
@@ -233,7 +233,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 </section>
 
 <!-- ═══════════ 2b. VACACIONES — tarjeta de acceso a Ana del Mar ═══════════ -->
-<section class="vac-teaser-sec" aria-labelledby="vacTeaserT">
+<section class="vac-teaser-sec" data-view="inicio" aria-labelledby="vacTeaserT">
   <div class="wrap">
     <a class="vac-teaser reveal" href="#vacaciones" onclick="goTo('vacaciones');return false;">
       <div class="vt-photo"><img src="assets/vacaciones/ana-del-mar/pileta-exterior.jpg" alt="Pileta descubierta del Complejo Ana del Mar, en Mar de las Pampas, entre árboles" loading="lazy" width="2000" height="1500"></div>
@@ -249,7 +249,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 </section>
 
 <!-- ═══════════ 3. SERVICIOS — ¿en qué te podemos ayudar? ═══════════ -->
-<section class="section" id="servicios" style="background:var(--bg-white);">
+<section class="section" id="servicios" data-view="servicios" style="background:var(--bg-white);">
   <div class="wrap">
     <div class="section-tag">· Lo que hacemos ·</div>
     <h2 class="section-title">¿En qué te podemos <span class="hl">ayudar</span>?</h2>
@@ -277,7 +277,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 <!-- ═══════════ 3a. VACACIONES — Complejo Ana del Mar ═══════════
      Fotos: assets/vacaciones/ana-del-mar/. La galería se arma desde
      VAC_FOTOS en app.js (si la lista queda vacía, la galería no se muestra). -->
-<section class="vac" id="vacaciones" aria-labelledby="vacTitle">
+<section class="vac" id="vacaciones" data-view="vacaciones" aria-labelledby="vacTitle">
   <div class="vac-hero">
     <img class="vac-hero-img" src="assets/vacaciones/ana-del-mar/pileta-exterior.jpg" alt="Pileta descubierta del Complejo Ana del Mar, con deck de madera y los edificios del complejo entre árboles" width="2000" height="1500">
     <div class="vac-hero-shade" aria-hidden="true"></div>
@@ -354,7 +354,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 </section>
 
 <!-- ═══════════ 3b. PROPIETARIOS — sumar un inmueble a la cartera ═══════════ -->
-<section class="section owners" id="propietarios">
+<section class="section owners" id="propietarios" data-view="propietarios">
   <div class="wrap owners-grid">
     <div>
       <div class="ow-tag">Para propietarios</div>
@@ -373,7 +373,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 </section>
 
 <!-- ═══════════ 4. NOSOTROS — la historia de Massuco ═══════════ -->
-<section class="section soft-bg" id="nosotros">
+<section class="section soft-bg" id="nosotros" data-view="nosotros">
   <div class="wrap">
     <div class="timeline">
       <div class="tl-photo reveal-photo">
@@ -418,7 +418,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 </section>
 
 <!-- ═══════════ 5. CONTACTO — la oficina y cómo llegar ═══════════ -->
-<section class="section" id="contacto" style="background:var(--bg-blue-soft);">
+<section class="section" id="contacto" data-view="contacto" style="background:var(--bg-blue-soft);">
   <div class="wrap">
     <div class="section-tag">· Atención personalizada ·</div>
     <h2 class="section-title">Contacto</h2>
@@ -674,7 +674,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261211h"></script>
-<script src="app.js?v=20261211h"></script>
+<script src="fotos-lindas.js?v=20261211j"></script>
+<script src="app.js?v=20261211j"></script>
 </body>
 </html>
