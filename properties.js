@@ -81,14 +81,14 @@ window.MASSUCO_PROPERTIES = [
    "A reciclar"
   ],
   "imgs": [
-   "assets/propiedades/9-de-julio-156/01.jpg",
    "assets/propiedades/9-de-julio-156/02.jpg",
+   "assets/propiedades/9-de-julio-156/08.jpg",
    "assets/propiedades/9-de-julio-156/03.jpg",
    "assets/propiedades/9-de-julio-156/04.jpg",
    "assets/propiedades/9-de-julio-156/05.jpg",
    "assets/propiedades/9-de-julio-156/06.jpg",
+   "assets/propiedades/9-de-julio-156/01.jpg",
    "assets/propiedades/9-de-julio-156/07.jpg",
-   "assets/propiedades/9-de-julio-156/08.jpg",
    "assets/propiedades/9-de-julio-156/09.jpg",
    "assets/propiedades/9-de-julio-156/10.jpg"
   ],
