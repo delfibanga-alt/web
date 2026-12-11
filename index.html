@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261211f">
+<link rel="stylesheet" href="styles.css?v=20261211g">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -364,9 +364,6 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- ═══════════ 3b. PROPIETARIOS — sumar un inmueble a la cartera ═══════════ -->
 <section class="section owners" id="propietarios">
-  <svg class="owners-roof" viewBox="0 0 560 150" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
-    <polyline class="roof-line" points="300,-60 600,100"/>
-  </svg>
   <div class="wrap owners-grid">
     <div>
       <div class="ow-tag">Para propietarios</div>
@@ -686,7 +683,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261211f"></script>
-<script src="app.js?v=20261211f"></script>
+<script src="fotos-lindas.js?v=20261211g"></script>
+<script src="app.js?v=20261211g"></script>
 </body>
 </html>
