@@ -239,49 +239,85 @@ function fillSelect(sel, items){
   });
 }
 
-// ── Scroll a sección, respetando el header fijo y prefers-reduced-motion ──
-// Ir a una sección. En el celular la página es muy larga (el listado de
-// propiedades), y un desplazamiento suave de miles de píxeles se corta
-// en iPhone con cualquier roce o cuando cargan fotos: parecía que el
-// botón no respondía. Por eso, si la sección está lejos, saltamos al
-// instante hasta casi llegar y solo el último tramo es suave. Al final
-// se corrige la posición por si alguna foto cambió el alto de la página.
+// ── Ir a una sección del menú: un solo recorrido, sin rebote ──
+// Antes había dos movimientos: el menú del celular vive dentro del
+// encabezado fijo y, al cerrarse con animación, toda la página subía
+// mientras el scroll suave ya estaba en marcha; después, unas
+// «correcciones» con más scroll suave volvían a moverla. Ahora:
+//  1) el menú del celular se cierra al instante antes de medir;
+//  2) un único desplazamiento animado que recalcula el destino en cada
+//     cuadro (si una foto carga y corre la sección, lo sigue sin rebote);
+//  3) al llegar, si algo de arriba cambia de alto, la sección se
+//     mantiene quieta en su lugar (ajuste invisible, sin animación).
+// Tocar la pantalla, la ruedita o el teclado lo cancela, y otra opción
+// del menú reemplaza a la anterior: siempre gana la última.
 function goToTarget(el){
   var header = document.querySelector('header');
   var menu = document.getElementById('mobileMenu');
   var headerH = header ? header.offsetHeight : 0;
-  // El menú del celular se está cerrando: su alto no cuenta.
   if(menu && header && header.contains(menu)) headerH -= menu.offsetHeight;
-  return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerH - 14);
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.pageYOffset - headerH - 14));
+}
+function closeMenuNow(){
+  var m = document.getElementById('mobileMenu');
+  if(!m || !m.classList.contains('open')) return;
+  m.style.transition = 'none';
+  toggleMenu(false);
+  void m.offsetHeight;
+  m.style.transition = '';
+}
+var _goTok = 0;
+function _scrollNow(y){
+  var h = document.documentElement, prev = h.style.scrollBehavior;
+  h.style.scrollBehavior = 'auto';
+  window.scrollTo(0, y);
+  h.style.scrollBehavior = prev;
 }
 function goTo(id){
   var el = document.getElementById(id);
   if(!el) return;
-  var y = goToTarget(el);
-  var vh = window.innerHeight || 800;
-  var dist = y - window.pageYOffset;
-  if(REDUCE_MOTION){ window.scrollTo({top: y, behavior: 'instant'}); return; }
-  if(Math.abs(dist) > vh * 1.5){
-    // 'instant': la hoja de estilos pide scroll suave para todo el html.
-    window.scrollTo({top: y - Math.sign(dist) * vh * 0.6, behavior: 'instant'});
+  closeMenuNow();
+  var tok = ++_goTok;
+  var cancelled = false;
+  function cancel(){ cancelled = true; off(); }
+  function off(){
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', cancel);
   }
-  requestAnimationFrame(function(){
-    window.scrollTo({top: goToTarget(el), behavior: 'smooth'});
-  });
-  // Mientras cargan fotos más arriba la sección se corre: re-ajustamos
-  // unas veces, salvo que la persona toque o scrollee (no la peleamos).
-  clearTimeout(goTo._fix);
-  var tries = 0;
-  function stop(){ clearTimeout(goTo._fix); window.removeEventListener('touchstart', stop); window.removeEventListener('wheel', stop); }
-  window.addEventListener('touchstart', stop, {passive:true, once:true});
-  window.addEventListener('wheel', stop, {passive:true, once:true});
-  (function fix(){
-    goTo._fix = setTimeout(function(){
+  function alive(){ return !cancelled && tok === _goTok; }
+  var y0 = window.pageYOffset;
+  var dist = Math.abs(goToTarget(el) - y0);
+  var dur = REDUCE_MOTION ? 0 : Math.min(900, Math.max(380, 280 + dist * 0.12));
+  var t0 = null;
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function step(now){
+    if(!alive()) return;
+    if(t0 === null) t0 = now;
+    var k = dur ? Math.min(1, (now - t0) / dur) : 1;
+    _scrollNow(Math.round(y0 + (goToTarget(el) - y0) * ease(k)));
+    if(k < 1) requestAnimationFrame(step);
+    else hold(now);
+  }
+  // Al llegar: durante un momento la sección queda fija aunque carguen
+  // fotos más arriba (sin animar: la persona no ve ningún salto).
+  function hold(start){
+    (function h(now){
+      if(!alive()) return;
       var t = goToTarget(el);
-      if(Math.abs(window.pageYOffset - t) > 30) window.scrollTo({top: t, behavior: 'smooth'});
-      if(++tries < 5) fix(); else stop();
-    }, tries ? 500 : 800);
-  })();
+      if(Math.abs(window.pageYOffset - t) > 1) _scrollNow(t);
+      if(now - start < 1500) requestAnimationFrame(h); else off();
+    })(start);
+  }
+  // Se escucha un instante después para no tomar el propio toque del menú.
+  setTimeout(function(){
+    if(!alive()) return;
+    window.addEventListener('wheel', cancel, {passive:true});
+    window.addEventListener('touchstart', cancel, {passive:true});
+    window.addEventListener('keydown', cancel);
+  }, 0);
+  requestAnimationFrame(step);
 }
 function toggleMenu(force){
   var m = document.getElementById('mobileMenu');
@@ -1598,7 +1634,10 @@ function unlockScroll(){ document.documentElement.style.overflow=''; document.bo
 //  persona lo revise y lo envíe ella misma (no se envía solo).
 // ════════════════════════════════════════════════════════════════════
 function openTasacion(){
-  document.getElementById('tas-overlay').classList.add('open');
+  closeMenuNow();
+  var tov = document.getElementById('tas-overlay');
+  tov.classList.add('open');
+  tov.scrollTop = 0;
   lockScroll();
   var first = document.getElementById('tas-nombre');
   if(first) setTimeout(function(){ first.focus({preventScroll:true}); }, 60);
@@ -1938,6 +1977,7 @@ function setupOwnerForm(){
 function openOwner(btn){
   ownerOpener = btn || document.activeElement;
   if(btn && btn.classList && !REDUCE_MOTION){ btn.classList.remove('is-picking'); void btn.offsetWidth; btn.classList.add('is-picking'); }
+  closeMenuNow();
   var ov = document.getElementById('ownerOv');
   ov.classList.add('open');
   ov.scrollTop = 0;
