@@ -12,6 +12,8 @@
 !/.gitignore
 !/.nojekyll
 !/.gitattributes
+!/robots.txt
+!/sitemap.xml
 .DS_Store
 # Archivos que la web actual no usa (quedan solo en la compu)
 /assets/logo-massuco.png
