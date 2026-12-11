@@ -62,8 +62,8 @@ body{background:var(--bg-warm);}
 header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--stone);position:sticky;top:0;z-index:200;}
 .hdr{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:var(--hdr-h);gap:10px;}
 .logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
-.logo-img{height:54px;width:auto;display:block;transition:opacity .2s;}
-@media(max-width:560px){.logo-img{height:44px;}}
+.logo-img{height:62px;width:auto;display:block;transition:opacity .2s;}
+@media(max-width:560px){.logo-img{height:50px;}}
 .hdr-nav{display:flex;align-items:center;gap:2px;margin-left:6px;}
 .hdr-nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:13.5px;padding:9px 12px;border-radius:999px;transition:background .18s,color .18s;}
 .hdr-nav a:hover,.hdr-nav a.active{background:rgba(31,58,147,.08);color:var(--blue);}
@@ -987,46 +987,13 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 .hero-wa svg{width:17px;height:17px;fill:#25D366;}
 .hero-wa:hover{opacity:1;text-decoration:underline;text-underline-offset:3px;}
 
-/* Foto protagonista */
-.hero-photo{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.2s var(--ease);}
-.hp-cap{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:2px;padding:14px 16px;border-radius:16px;
-  background:rgba(10,20,60,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);}
-.hp-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#ffd1d8;}
-.hp-cap b{font-size:19px;font-weight:800;letter-spacing:-.01em;}
-.hp-sub{font-size:13px;color:rgba(255,255,255,.8);}
-.hp-go{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--deep);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;}
-.hp-go i{font-style:normal;display:inline-block;transition:transform .25s var(--ease);}
-@media(hover:hover){.hero-photo:hover img{transform:scale(1.04);}.hero-photo:hover .hp-go i{transform:translateX(4px);}}
-.intro-on .hero-photo{opacity:0;}
-.hero-photo{transition:opacity .6s .15s;}
-
-@media(min-width:900px){
-  .hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center;}
-  .hero-photo{border-radius:28px;aspect-ratio:4/5;max-height:min(calc(100svh - var(--hdr-h) - 96px),720px);width:100%;justify-self:end;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);}
-  .hero-title{font-size:clamp(36px,4vw,58px);}
-}
-@media(max-width:899px){
-  .hero-inner{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;}
-  .hero-photo{position:absolute;inset:0;z-index:-1;}
-  .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,80,.15) 0%,rgba(13,26,80,.35) 30%,rgba(13,26,80,.88) 58%,rgba(13,26,80,.97) 100%);}
-  .hero-photo img{object-position:50% 62%;height:54%;}
-  .hp-cap{left:auto;right:12px;top:12px;bottom:auto;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;z-index:2;}
-  .hp-cap b{font-size:13px;}
-  .hp-tag,.hp-sub{display:none;}
-  .hp-go{position:static;padding:4px 10px;font-size:12px;}
-  .hero-copy{max-width:none;padding-top:34vh;}
-}
 @media(max-width:599px){
   .hero-pick{grid-template-columns:repeat(2,minmax(0,1fr));}
   .hp-costa{grid-column:1/-1;}
   .hp-tile{min-height:60px;padding:10px 12px;}
   .hero-lead{font-size:15px;margin:-8px 0 18px;}
-  .hero-copy{padding-top:36vh;}
-  .hero-title{font-size:clamp(30px,8.6vw,38px);}
 }
-@media (prefers-reduced-motion: reduce){.hero-photo img,.hp-tile{transition:none;}}
+@media (prefers-reduced-motion: reduce){.hp-tile{transition:none;}}
 
 .hdr-nav a{white-space:nowrap;}
 @media(max-width:1240px){.hdr-nav a{padding:9px 9px;font-size:13px;}}
@@ -1048,3 +1015,22 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
   background:rgba(255,255,255,.94);color:var(--deep);font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(10,20,60,.18);transition:opacity .3s;}
 @media(hover:hover){.prop-card:hover .pc-dif{opacity:0;}}
 .pc-price{font-size:clamp(19px,1.6vw,22px);}
+@media(min-width:1021px) and (max-width:1400px){.hdr-nav a{padding:9px 7px;font-size:13px;}.hdr-owner{padding-left:12px;padding-right:12px;}}
+
+/* Portada minimalista */
+.hero-title{margin-bottom:34px;}
+.hero-pick{gap:10px;max-width:600px;}
+.hp-tile{min-height:0;padding:14px 18px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,.3);}
+.hp-costa{background:transparent;border-color:rgba(255,255,255,.3);}
+.hp-t b{font-size:15.5px;font-weight:700;}
+.hp-t small{font-size:12px;color:rgba(255,255,255,.6);font-weight:500;}
+.hp-tile i{opacity:.5;}
+@media(hover:hover){.hp-tile:hover,.hp-costa:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:none;box-shadow:none;}}
+.hero-links{margin-top:20px;}
+.hero-second{margin-top:36px;}
+.hs{background:transparent;border-color:rgba(255,255,255,.12);}
+@media(max-width:599px){.hero-pick{grid-template-columns:1fr;}.hp-costa{grid-column:auto;}.hp-tile{padding:13px 16px;}}
+.hp-tile .op-ic{font-size:19px;}
+@media(min-width:600px){.hero-pick{max-width:720px;}.hp-t b{white-space:nowrap;}}
+/* Celular: WhatsApp queda en el botón flotante, no en el encabezado */
+@media(max-width:620px){.hdr-wa-btn{display:none;}}

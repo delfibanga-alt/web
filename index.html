@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261211a">
+<link rel="stylesheet" href="styles.css?v=20261211e">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -92,7 +92,6 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   <div class="hero-inner">
     <div class="hero-copy">
       <h1 class="hero-title">Encontrar tu próximo lugar empieza por saber <span class="nb">en quién confiar.</span></h1>
-      <p class="hero-lead">Casas, departamentos y locales en Merlo y alrededores, y departamentos en la Costa Atlántica. ¿Qué estás buscando?</p>
       <div class="hero-pick" role="group" aria-label="¿Qué estás buscando?">
         <button type="button" class="hero-op hp-tile" data-op="sale" aria-pressed="false" onclick="verCatalogo({op:'sale'}, this)"><span class="op-ic" aria-hidden="true">🏠</span><span class="hp-t"><b>Comprar</b><small data-op-count="sale">Propiedades en venta</small></span><i aria-hidden="true">→</i></button>
         <button type="button" class="hero-op hp-tile" data-op="rent" aria-pressed="false" onclick="verCatalogo({op:'rent'}, this)"><span class="op-ic" aria-hidden="true">🔑</span><span class="hp-t"><b>Alquilar</b><small data-op-count="rent">Propiedades en alquiler</small></span><i aria-hidden="true">→</i></button>
@@ -112,10 +111,6 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
         </div>
       </div>
     </div>
-    <a class="hero-photo" href="?prop=casa-terravista" onclick="openFicha('casa-terravista');return false;" aria-label="Ver la casa en venta en el barrio cerrado Terravista">
-      <img src="assets/casa-terravista/01.jpg" alt="Casa moderna en venta en el barrio cerrado Terravista, con parque y cielo despejado" width="1122" height="1402" fetchpriority="high" decoding="async">
-      <span class="hp-cap"><span class="hp-tag">Destacada · Venta</span><b>Casa en Terravista</b><span class="hp-sub">Barrio cerrado · Piscina 32 m²</span><span class="hp-go">Ver propiedad <i aria-hidden="true">→</i></span></span>
-    </a>
     
   </div>
 </section>
@@ -639,7 +634,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261211a"></script>
-<script src="app.js?v=20261211a"></script>
+<script src="fotos-lindas.js?v=20261211e"></script>
+<script src="app.js?v=20261211e"></script>
 </body>
 </html>
