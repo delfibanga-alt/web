@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function(){
   safe(animateHeroStats, 'cifras animadas del hero');
   safe(setupHeroParallax, 'parallax de la portada');
   safe(setupAutoReveal, 'aparición de títulos y bloques');
-  safe(setupSpiralScroll, 'transición en espiral');
+  safe(setupDestacadas, 'propiedades destacadas');
   safe(restoreFilters, 'recuperar filtros de la visita');
   safe(setupFilterOptions, 'opciones de filtros');
   safe(function(){ syncFilterUI(false); }, 'estado de filtros');
@@ -268,7 +268,7 @@ function markNav(v){
     a.classList.toggle('active', on);
     if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  document.querySelectorAll('#mobileMenu a[data-sec]').forEach(function(a){
+  document.querySelectorAll('#mobileMenu a[data-sec], #bnav a[data-sec]').forEach(function(a){
     a.classList.toggle('active', a.dataset.sec === v);
   });
 }
@@ -279,7 +279,7 @@ function applyView(v){
     sec.hidden = sec.dataset.view !== v;
   });
   markNav(v);
-  // Lo que mide su lugar en la página (espiral, pestañas, mapa) se recalcula.
+  // Lo que mide su lugar en la página (pestañas, mapa) se recalcula.
   window.dispatchEvent(new Event('resize'));
   if(v === 'propiedades' && window.MAP && MAP.map) setTimeout(function(){ MAP.map.invalidateSize(); }, 60);
 }
@@ -550,16 +550,10 @@ function setupHeroStats(){
 }
 
 // ════════════════════════════════════════════════════════════════════
-//  1. INICIO — portada a pantalla completa (ver PROTAGONIST_ID arriba) +
-//  transición en espiral 3D con fotos reales, breve, hasta el buscador
-//  (inspirada en Aluna). Puramente decorativa: se desactiva por completo
-//  con prefers-reduced-motion, donde el CSS ya deja solo el cartel fijo.
+//  1. INICIO — portada azul + Propiedades destacadas (tarjetas reales)
 // ════════════════════════════════════════════════════════════════════
-var SPIRAL_TURNS = 1;       // una vuelta completa a lo largo del scroll: "breve"
-var spiralCards = [];
-var spiralTicking = false;
 
-// Fotos del espiral: las más lindas y parejas del catálogo.
+// Fotos de Destacadas: las más lindas y parejas del catálogo.
 //  · fotos-lindas.js (generado por herramientas/elegir-fotos.py) trae, por
 //    propiedad, sus mejores fotos con un puntaje (cielo, verde, luz, pileta).
 //  · Si una propiedad nueva todavía no está ahí, el navegador la evalúa solo
@@ -628,7 +622,7 @@ function scoreMissingPhotos(pool){
     im.src = job.src;
   })();
 }
-// PROPIEDADES DESTACADAS del espiral, elegidas a mano: [id, n° de foto].
+// PROPIEDADES DESTACADAS de la portada, elegidas a mano: [id, n° de foto].
 // Cada foto abre la ficha de su propiedad. Si una se vende o alquila, sale
 // sola y su lugar lo completa la elección automática de fotos lindas.
 var DESTACADAS = [
@@ -691,60 +685,25 @@ function pickSpiralPhotosAuto(){
   safe(function(){ scoreMissingPhotos(pool); }, 'puntaje de fotos nuevas');
   return picks.slice(0, 8);
 }
-function setupSpiralScroll(){
-  if(REDUCE_MOTION) return; // el CSS ya muestra la versión estática y corta
-  var section = document.getElementById('spiralScroll');
-  var cardsEl = document.getElementById('spiralCards');
-  var landing = document.querySelector('.spiral-landing');
-  if(!section || !cardsEl) return;
-  var photos = pickSpiralPhotos();
-  if(!photos.length) return;
-  cardsEl.innerHTML = photos.map(function(p, i){
-    var cap = (p.p.type || 'Propiedad') + ' · ' + zoneLabel(groupKey(p.p));
-    return '<button type="button" class="spiral-card" data-i="'+i+'" onclick="openFicha(\''+p.p.id+'\')" aria-label="Ver '+esc(p.p.title)+'">'+
-      '<img src="'+p.src+'" alt="" loading="lazy">'+
-      '<span class="sc-cap"><b>'+esc(cap)+'</b><small>'+(p.p.op==='rent'?'Alquiler':'Venta')+' · Ver propiedad →</small></span></button>';
-  }).join('');
-  spiralCards = Array.prototype.slice.call(cardsEl.querySelectorAll('.spiral-card'));
-  var n = spiralCards.length;
-
-  function render(){
-    spiralTicking = false;
-    var rect = section.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var total = rect.height - vh;
-    if(total <= 0) return;
-    var progress = (-rect.top) / total;
-    progress = Math.max(0, Math.min(1, progress));
-    var stageW = section.offsetWidth, stageH = vh;
-    spiralCards.forEach(function(card, i){
-      var phase = (i / n) * Math.PI * 2;
-      var angle = progress * Math.PI * 2 * SPIRAL_TURNS + phase;
-      var z = Math.cos(angle);                 // -1 (lejos) .. 1 (cerca)
-      var x = Math.sin(angle);
-      var y = Math.sin(angle * 2) * 0.18;
-      var depth = (z + 1) / 2;                 // 0..1
-      var scale = 0.42 + depth * 0.95;
-      var opacity = 0.1 + depth * 0.9;
-      var tx = x * stageW * 0.30;
-      var ty = y * stageH * 0.28;
-      var tz = z * 260;
-      card.style.transform = 'translate(-50%,-50%) translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,'+tz.toFixed(1)+'px) scale('+scale.toFixed(3)+')';
-      card.style.opacity = opacity.toFixed(2);
-      card.style.zIndex = Math.round(depth * 100);
-    });
-    // Al acercarse al final (llegando al buscador) el espiral se apaga
-    // suave y aparece el cartel de llegada.
-    var fadeOut = progress > 0.82 ? Math.min(1, (progress - 0.82) / 0.16) : 0;
-    cardsEl.style.opacity = (1 - fadeOut).toFixed(2);
-    if(landing){ landing.style.opacity = fadeOut.toFixed(2); landing.style.visibility = fadeOut > 0.05 ? 'visible' : 'hidden'; }
+// Destacadas en la portada: tarjetas reales (foto, precio, zona y
+// diferencial) en una grilla que se recorre con el scroll normal, sin
+// pantallas fijas ni animaciones que "traben" el desplazamiento.
+// Alternamos venta y alquiler para que se vea variado.
+function setupDestacadas(){
+  var grid = document.getElementById('destGrid');
+  if(!grid) return;
+  var picks = pickSpiralPhotos();
+  var sale = picks.filter(function(c){ return c.p.op !== 'rent'; });
+  var rent = picks.filter(function(c){ return c.p.op === 'rent'; });
+  var mixed = [];
+  while(sale.length || rent.length){
+    if(sale.length) mixed.push(sale.shift());
+    if(rent.length && mixed.length % 2) mixed.push(rent.shift());
+    if(!sale.length && rent.length) mixed.push(rent.shift());
   }
-  function onScroll(){
-    if(!spiralTicking){ spiralTicking = true; requestAnimationFrame(render); }
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
-  render();
+  grid.innerHTML = mixed.slice(0, 8).map(function(c){ return propCardHTML(c.p, c.src); }).join('');
+  var n = document.getElementById('destTotal');
+  if(n) n.textContent = PROPERTIES.filter(isAvailable).length;
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -1317,14 +1276,19 @@ function renderPropGrid(filtered){
       '<a href="https://wa.me/'+WA_NUMBER+'" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;">Consultanos por WhatsApp →</a></div>';
     return;
   }
-  grid.innerHTML = filtered.map(function(p){
+  grid.innerHTML = filtered.map(function(p){ return propCardHTML(p); }).join('');
+  safe(observePropCards, 'entrada escalonada de las tarjetas');
+}
+// Tarjeta de propiedad: la misma en el listado y en Destacadas.
+// `src` (opcional) elige otra foto que la portada.
+function propCardHTML(p, src){
     var avail = isAvailable(p);
     var obColor = p.op==='rent' ? 'var(--red)' : 'var(--blue)';
     var obText = p.status ? (p.status==='vendida'?'Vendido':'Alquilado') : (p.op==='rent'?'Alquiler':'Venta');
     var obBg = p.status ? 'var(--deep)' : obColor;
     return '<article class="prop-card'+(avail?'':' inactive')+'" data-loc="'+esc(p.loc)+'" data-group="'+esc(groupKey(p))+'" tabindex="0" role="button" aria-label="Ver ficha de '+p.title.replace(/"/g,'&quot;')+'" '+
       'onclick="openFichaFromCard(this,\''+p.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openFichaFromCard(this,\''+p.id+'\');}">'+
-      '<div class="pc-ph"><span class="pc-ob" style="background:'+obBg+';">'+obText+'</span><img src="'+p.imgs[0]+'" alt="" loading="lazy" decoding="async">'+
+      '<div class="pc-ph"><span class="pc-ob" style="background:'+obBg+';">'+obText+'</span><img src="'+(src || p.imgs[0])+'" alt="" loading="lazy" decoding="async">'+
         (avail && diferencial(p) ? '<span class="pc-dif">'+esc(diferencial(p))+'</span>' : '')+
         '<span class="pc-cta" aria-hidden="true">Ver propiedad <i>→</i></span>'+
       '</div>'+
@@ -1337,8 +1301,6 @@ function renderPropGrid(filtered){
         '<div class="pc-more" aria-hidden="true">Ver propiedad <i>→</i></div>'+
       '</div>'+
     '</article>';
-  }).join('');
-  safe(observePropCards, 'entrada escalonada de las tarjetas');
 }
 // Diferencial concreto de cada tarjeta: sale de sus características reales
 // ("feats"), eligiendo la que más vende según esta prioridad.

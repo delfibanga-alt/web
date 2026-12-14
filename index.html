@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261211j">
+<link rel="stylesheet" href="styles.css?v=20261214a">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -114,7 +114,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
         <span>WhatsApp</span>
       </a>
       <button class="menu-btn" id="menuBtn" type="button" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-lbl">Menú</span>
       </button>
     </div>
   </div>
@@ -167,16 +167,14 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   </div>
 </section>
 
-<!-- Transición de scroll: fotos reales de nuestras propiedades que se
-     acercan y se alejan en un espiral 3D (inspirado en Aluna), breve,
-     hasta llegar al buscador. Decorativa: se omite con prefers-reduced-
-     motion, donde queda solo el cartel de llegada. -->
-<section class="spiral-scroll" id="spiralScroll" data-view="inicio" aria-label="Propiedades destacadas">
-  <div class="spiral-stage">
-    <div class="spiral-head"><span class="plan-tag">Propiedades destacadas</span></div>
-    <div class="spiral-cards" id="spiralCards"></div>
-    <div class="spiral-landing">
-      <button type="button" class="spiral-cta" onclick="verTodas()">Ver todas las propiedades →</button>
+<!-- Propiedades destacadas: tarjetas reales, con scroll normal. -->
+<section class="section dest-sec" id="destacadas" data-view="inicio" aria-labelledby="destT">
+  <div class="wrap">
+    <h2 class="section-title" id="destT">Propiedades destacadas</h2>
+    <p class="section-desc">Casas y departamentos en venta y alquiler. Tocá una para ver todas las fotos, el precio y dónde queda.</p>
+    <div class="prop-grid dest-grid" id="destGrid"></div>
+    <div class="dest-foot">
+      <button type="button" class="dest-all" onclick="verTodas()"><span>Ver las <span id="destTotal">todas las</span> propiedades</span><span aria-hidden="true">→</span></button>
     </div>
   </div>
 </section>
@@ -513,6 +511,14 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   </div>
 </footer>
 
+<!-- Barra inferior del celular: las secciones principales, con nombre, siempre a mano -->
+<nav class="bnav" id="bnav" aria-label="Secciones">
+  <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></a>
+  <a href="#propiedades" data-sec="propiedades" onclick="verTodas();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Propiedades</span></a>
+  <a href="#vacaciones" data-sec="vacaciones" onclick="goTo('vacaciones');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="7" r="3"/></svg><span>Costa</span></a>
+  <a href="#contacto" data-sec="contacto" onclick="goTo('contacto');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Contacto</span></a>
+</nav>
+
 <!-- WA flotante -->
 <div class="wa-wrap">
   <a href="https://wa.me/5491160931103" target="_blank" rel="noopener noreferrer" class="wa-float" title="WhatsApp" aria-label="Escribinos por WhatsApp">
@@ -673,7 +679,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261211j"></script>
-<script src="app.js?v=20261211j"></script>
+<script src="fotos-lindas.js?v=20261214a"></script>
+<script src="app.js?v=20261214a"></script>
 </body>
 </html>
