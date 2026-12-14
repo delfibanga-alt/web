@@ -1058,3 +1058,6 @@ main > [data-view][hidden]{display:none !important;}
   .wa-wrap{bottom:calc(76px + env(safe-area-inset-bottom));}
   .intro-on .bnav{opacity:0;pointer-events:none;}
 }
+
+/* Propiedades en celular: sin el botón repetido de "Ver todas" (está la pestaña Todas) */
+@media(max-width:620px){.props-head .ver-todas{display:none;}.props-head .section-desc{margin-bottom:4px;}}
