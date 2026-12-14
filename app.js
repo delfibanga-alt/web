@@ -268,7 +268,7 @@ function markNav(v){
     a.classList.toggle('active', on);
     if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  document.querySelectorAll('#mobileMenu a[data-sec], #bnav a[data-sec]').forEach(function(a){
+  document.querySelectorAll('#mobileMenu a[data-sec], #subnav a[data-sec]').forEach(function(a){
     a.classList.toggle('active', a.dataset.sec === v);
   });
 }

@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261214c">
+<link rel="stylesheet" href="styles.css?v=20261214d">
 <script>
 /* Decide antes del primer pintado si corre la intro: una vez por sesión,
    nunca con movimiento reducido ni al abrir una ficha directa (?prop=).
@@ -118,6 +118,13 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
       </button>
     </div>
   </div>
+  <!-- Celular: franja fina con las secciones principales, siempre visible -->
+  <nav class="subnav" id="subnav" aria-label="Secciones">
+    <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;">Inicio</a>
+    <a href="#propiedades" data-sec="propiedades" onclick="verTodas();return false;">Propiedades</a>
+    <a href="#vacaciones" data-sec="vacaciones" onclick="goTo('vacaciones');return false;">Costa</a>
+    <a href="#contacto" data-sec="contacto" onclick="goTo('contacto');return false;">Contacto</a>
+  </nav>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-inner">
       <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;">Inicio</a>
@@ -510,14 +517,6 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
   </div>
 </footer>
 
-<!-- Barra inferior del celular: las secciones principales, con nombre, siempre a mano -->
-<nav class="bnav" id="bnav" aria-label="Secciones">
-  <a href="#inicio" data-sec="inicio" onclick="goTo('inicio');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></a>
-  <a href="#propiedades" data-sec="propiedades" onclick="verTodas();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Propiedades</span></a>
-  <a href="#vacaciones" data-sec="vacaciones" onclick="goTo('vacaciones');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="7" r="3"/></svg><span>Costa</span></a>
-  <a href="#contacto" data-sec="contacto" onclick="goTo('contacto');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Contacto</span></a>
-</nav>
-
 <!-- WA flotante -->
 <div class="wa-wrap">
   <a href="https://wa.me/5491160931103" target="_blank" rel="noopener noreferrer" class="wa-float" title="WhatsApp" aria-label="Escribinos por WhatsApp">
@@ -678,7 +677,7 @@ if(force||(!sessionStorage.getItem('massucoIntro')&&!rm&&!/[?&]prop=/.test(q))){
 
 <!-- La lista de propiedades se pide siempre fresca (cambia cada minuto), así una ficha recién subida aparece enseguida en computadora y celular. -->
 <script>document.write('<script src="properties.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
-<script src="fotos-lindas.js?v=20261214c"></script>
-<script src="app.js?v=20261214c"></script>
+<script src="fotos-lindas.js?v=20261214d"></script>
+<script src="app.js?v=20261214d"></script>
 </body>
 </html>
