@@ -50,6 +50,51 @@
 
 window.MASSUCO_PROPERTIES = [
  {
+  "id": "lote-terravista-laguna",
+  "title": "Lote con fondo a la laguna en Terravista – 1.141 m² y proyecto aprobado",
+  "addr": "Barrio cerrado Terravista – General Rodríguez",
+  "loc": "Barrio cerrado",
+  "type": "Lote",
+  "typeKey": "terreno",
+  "op": "sale",
+  "status": null,
+  "featured": false,
+  "priceNum": 300000,
+  "priceFmt": "USD 300.000",
+  "priceSuf": "",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Lote en venta en el barrio cerrado Terravista, General Rodríguez, con fondo a la laguna. Superficie del terreno: 1.141,40 m². Medidas: 31,19 m de frente, 18,84 m de contrafrente y laterales de 45,46 m y 45,81 m. Desde el lote se abre la vista al agua, rodeada de parque, árboles y casas de diseño. Hoy es un terreno libre. Se vende con un proyecto de arquitectura con plano aprobado por la Municipalidad de General Rodríguez, para construir la casa que se ve en los renders (imágenes ilustrativas): dos plantas, 428,32 m² cubiertos (234,05 m² en planta baja y 194,27 m² en planta alta), 52,13 m² semicubiertos, superficie total de 480,45 m² y pileta de 50 m², dejando 857,95 m² libres de parque. Contar con el plano aprobado permite empezar la obra con un proyecto ya definido.",
+  "feats": [
+   "Fondo a la laguna",
+   "1.141,40 m² de terreno",
+   "Proyecto con plano aprobado",
+   "Terreno libre"
+  ],
+  "imgs": [
+   "assets/propiedades/lote-terravista-laguna/01.jpg",
+   "assets/propiedades/lote-terravista-laguna/02.jpg",
+   "assets/propiedades/lote-terravista-laguna/03.jpg",
+   "assets/propiedades/lote-terravista-laguna/04.jpg",
+   "assets/propiedades/lote-terravista-laguna/05.jpg",
+   "assets/propiedades/lote-terravista-laguna/06.jpg",
+   "assets/propiedades/lote-terravista-laguna/07.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20la%20web%20de%20Massuco%20el%20lote%20con%20fondo%20a%20la%20laguna%20en%20Terravista%20%281.141%20m%C2%B2%2C%20USD%20300.000%29%20con%20proyecto%20aprobado.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": null,
+  "lng": null,
+  "approxLocation": false,
+  "hasLocation": false,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "9-de-julio-156",
   "title": "PH a reciclar con parque y departamento aparte en venta en Merlo Sur",
   "addr": "9 de Julio 156, entre Loza y Rawson",

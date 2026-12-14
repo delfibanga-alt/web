@@ -718,7 +718,7 @@ var ZONE_LABEL = {
   'Barrio cerrado|Terravista':'Barrio Terravista',
   'Barrio cerrado|Country Banco Provincia':'Country Banco Provincia'
 };
-var TYPE_PLURAL = { 'Casa':'Casas','Departamento':'Departamentos','PH':'PH','Dúplex':'Dúplex','Terreno':'Terrenos','Local':'Locales','Oficina':'Oficinas','Galpón':'Galpones' };
+var TYPE_PLURAL = { 'Casa':'Casas','Departamento':'Departamentos','PH':'PH','Dúplex':'Dúplex','Terreno':'Terrenos','Lote':'Lotes','Local':'Locales','Oficina':'Oficinas','Galpón':'Galpones' };
 function zoneLabel(z){ return ZONE_LABEL[z] || z; }
 function typeLabel(t){ return TYPE_PLURAL[t] || t; }
 function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
