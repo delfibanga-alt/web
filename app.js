@@ -1530,7 +1530,7 @@ function renderFichaBody(p){
       '<button class="ficha-share" onclick="shareFicha(\''+p.id+'\')" title="Compartir" aria-label="Compartir ficha">🔗</button>'+
       '<div class="fg-track" id="fgTrack" tabindex="0" aria-label="Fotos de la propiedad (deslizá para ver más)">'+
         p.imgs.map(function(src, i){
-          return '<div class="fg-slide'+(i===0?' is-current':'')+'"><img src="'+src+'" alt="Foto '+(i+1)+' de '+p.imgs.length+'"'+(i>1?' loading="lazy"':'')+' decoding="async" draggable="false"></div>';
+          return '<div class="fg-slide'+(i===0?' is-current':'')+'" style="--fg-bg:url(\''+src+'\')"><img src="'+src+'" alt="Foto '+(i+1)+' de '+p.imgs.length+'"'+(i>1?' loading="lazy"':'')+' decoding="async" draggable="false"></div>';
         }).join('')+
       '</div>'+
       (many ? '<button class="ficha-gal-nav ficha-gal-prev" onclick="fichaNav(-1)" aria-label="Foto anterior" disabled>‹</button><button class="ficha-gal-nav ficha-gal-next" onclick="fichaNav(1)" aria-label="Foto siguiente">›</button>' : '')+
@@ -1793,7 +1793,7 @@ function setupVacaciones(){
   var gal = document.getElementById('vacGal'), track = document.getElementById('vgTrack');
   if(!gal || !track || !VAC_FOTOS.length) return;
   track.innerHTML = VAC_FOTOS.map(function(f, i){
-    return '<figure class="vg-slide" role="group" aria-label="Foto ' + (i + 1) + ' de ' + VAC_FOTOS.length + '">' +
+    return '<figure class="vg-slide" style="--fg-bg:url(\'' + VAC_DIR + f[0] + '\')" role="group" aria-label="Foto ' + (i + 1) + ' de ' + VAC_FOTOS.length + '">' +
       '<img src="' + VAC_DIR + f[0] + '" alt="' + f[1] + '" loading="lazy" decoding="async" width="1600" height="1200"' +
       ' onerror="this.closest(\'.vg-slide\').remove();vacGalSync();">' +
       '<figcaption>' + f[1] + '</figcaption></figure>';

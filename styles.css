@@ -446,7 +446,8 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 .fg-track.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;}
 @media(max-width:760px){.fg-track{aspect-ratio:4/5;max-height:72vh;width:100%;}}
 .fg-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;overflow:hidden;}
-.fg-slide img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .5s var(--ease),filter .5s;}
+.fg-slide::before{content:'';position:absolute;inset:-40px;background-image:var(--fg-bg);background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.1);}
+.fg-slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease),opacity .5s var(--ease),filter .5s;}
 /* Transición entre fotos: la que se va se achica y oscurece apenas */
 .fg-slide:not(.is-current) img{transform:scale(1.06);opacity:.55;filter:saturate(.8);}
 /* Protagonismo de la foto principal al abrir */
@@ -885,8 +886,9 @@ footer{background:var(--bg-white);color:rgba(36,35,32,.7);padding:56px 0 28px;bo
 .vg-track::-webkit-scrollbar{display:none;}
 .vg-track:focus-visible{outline-offset:4px;}
 .vg-slide{flex:0 0 min(72%,760px);scroll-snap-align:start;margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:#ddd8cf;}
-.vg-slide img{width:100%;height:100%;object-fit:cover;}
-.vg-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));}
+.vg-slide::before{content:'';position:absolute;inset:-40px;background-image:var(--fg-bg);background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.1);}
+.vg-slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;}
+.vg-slide figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));}
 @media(max-width:760px){.vg-slide{flex-basis:86%;}.vg-arr{display:none;}.vg-count{margin:0;}}
 
 .vac-where{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#fff;border-radius:var(--r-lg);padding:30px 32px;border-left:5px solid var(--red);
