@@ -1111,13 +1111,13 @@ window.MASSUCO_PROPERTIES = [
  },
  {
   "id": "santiago-del-estero-1900",
-  "title": "Departamento 2 ambientes en alquiler en Merlo Norte",
+  "title": "Departamento 2 ambientes en excelente estado, con lavadero – Merlo Norte",
   "addr": "Santiago del Estero 1900",
   "loc": "Merlo Norte",
   "type": "Departamento",
   "typeKey": "depto",
   "op": "rent",
-  "status": "alquilada",
+  "status": null,
   "featured": false,
   "priceNum": 500000,
   "priceFmt": "$ 500.000",
@@ -1131,10 +1131,10 @@ window.MASSUCO_PROPERTIES = [
   "aptoCredito": false,
   "desc": "Departamento en alquiler en Merlo Norte, sobre Santiago del Estero 1900. Cocina comedor, baño, 1 dormitorio y lavadero. Orientación norte. Estado excelente. Antigüedad 5 años. Alquiler mensual $500.000 más servicios. Ajuste semestral por ICL. Contrato por 2 años. Requisitos: 1 mes adelantado, 1 mes de depósito, 1 mes de honorarios, 1 garante propietario o 3 personas con recibo de sueldo. Pago averiguaciones de garantía.",
   "feats": [
+   "Excelente estado",
    "Cocina comedor",
    "Lavadero",
    "Orientación norte",
-   "Excelente estado",
    "Contrato 2 años",
    "Ajuste por ICL"
   ],
@@ -1145,9 +1145,10 @@ window.MASSUCO_PROPERTIES = [
    "assets/propiedades/santiago-del-estero-1900/04.jpg",
    "assets/propiedades/santiago-del-estero-1900/05.jpg",
    "assets/propiedades/santiago-del-estero-1900/06.jpg",
-   "assets/propiedades/santiago-del-estero-1900/07.jpg"
+   "assets/propiedades/santiago-del-estero-1900/07.jpg",
+   "assets/propiedades/santiago-del-estero-1900/08.jpg"
   ],
-  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Departamento%202%20ambientes%20en%20alquiler%20en%20Merlo%20Norte%20%28Santiago%20del%20Estero%201900%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Departamento%202%20ambientes%20en%20excelente%20estado%2C%20con%20lavadero%20%E2%80%93%20Merlo%20Norte%20%28Santiago%20del%20Estero%201900%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
   "lat": -34.657998,
   "lng": -58.727982,
   "approxLocation": true,
