@@ -1530,7 +1530,7 @@ function renderFichaBody(p){
       '<button class="ficha-share" onclick="shareFicha(\''+p.id+'\')" title="Compartir" aria-label="Compartir ficha">🔗</button>'+
       '<div class="fg-track" id="fgTrack" tabindex="0" aria-label="Fotos de la propiedad (deslizá para ver más)">'+
         p.imgs.map(function(src, i){
-          return '<div class="fg-slide'+(i===0?' is-current':'')+'" style="--fg-bg:url(\''+src+'\')"><img src="'+src+'" alt="Foto '+(i+1)+' de '+p.imgs.length+'"'+(i>1?' loading="lazy"':'')+' decoding="async" draggable="false"></div>';
+          return '<div class="fg-slide'+(i===0?' is-current':'')+'"><img src="'+src+'" alt="Foto '+(i+1)+' de '+p.imgs.length+'"'+(i>1?' loading="lazy"':'')+' decoding="async" draggable="false"></div>';
         }).join('')+
       '</div>'+
       (many ? '<button class="ficha-gal-nav ficha-gal-prev" onclick="fichaNav(-1)" aria-label="Foto anterior" disabled>‹</button><button class="ficha-gal-nav ficha-gal-next" onclick="fichaNav(1)" aria-label="Foto siguiente">›</button>' : '')+
@@ -1558,6 +1558,55 @@ function renderFichaBody(p){
       '</div>'+
     '</div>';
 }
+// Desliza un carril de fotos hasta `left` arrancando en el acto (frena al
+// final). Reemplaza al scroll suave del navegador, que en Safari tarda en
+// empezar. Si se vuelve a tocar en el medio, sigue desde donde está.
+function glideTo(track, left, done){
+  glideStop(track);
+  var from = track.scrollLeft, dist = left - from, ms = 280, t0 = performance.now(), g = {};
+  track._glide = g;
+  track.classList.add('is-gliding');
+  function end(){ if(track._glide !== g) return; track.scrollLeft = left; glideStop(track); if(done) done(); }
+  if(REDUCE_MOTION || Math.abs(dist) < 1){ end(); return; }
+  g.timer = setTimeout(end, ms + 120); // por si la pestaña está en segundo plano
+  (function step(){
+    if(track._glide !== g) return;
+    var t = Math.min(1, (performance.now() - t0) / ms);
+    if(t >= 1){ end(); return; }
+    track.scrollLeft = from + dist * (1 - Math.pow(1 - t, 3));
+    g.raf = requestAnimationFrame(step);
+  })();
+}
+function glideStop(track){
+  var g = track._glide;
+  if(g){ clearTimeout(g.timer); cancelAnimationFrame(g.raf); }
+  track._glide = null;
+  track.classList.remove('is-gliding');
+}
+// Fondo difuminado de cada foto: se calcula una sola vez, en chiquito, y
+// queda como imagen fija. Así no hay que recalcular el desenfoque al pasar.
+function paintBackdrop(img){
+  var slide = img.parentNode;
+  if(!slide || slide._bd || !img.naturalWidth) return;
+  slide._bd = true;
+  try{
+    var w = 12, h = Math.max(4, Math.round(12 * img.naturalHeight / img.naturalWidth)), src = img, c, x;
+    for(var k = 0; k < 4; k++){
+      c = document.createElement('canvas'); c.width = w; c.height = h;
+      x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      x.drawImage(src, 0, 0, w, h);
+      src = c; w *= 2; h *= 2;
+    }
+    x.fillStyle = 'rgba(13,16,32,.45)'; x.fillRect(0, 0, c.width, c.height);
+    slide.style.setProperty('--fg-bg', 'url(' + c.toDataURL('image/jpeg', .8) + ')');
+  }catch(e){}
+}
+function watchBackdrops(track){
+  track.querySelectorAll('img').forEach(function(img){
+    if(img.complete && img.naturalWidth) paintBackdrop(img);
+    else img.addEventListener('load', function(){ paintBackdrop(img); }, {once:true});
+  });
+}
 // Galería: el carril usa scroll-snap, así que se recorre con el dedo de
 // forma nativa (fluida en celular). Acá solo sincronizamos el contador,
 // los puntitos, las flechas y la foto "actual" mientras se desliza.
@@ -1569,10 +1618,14 @@ function setupFichaGallery(p){
   var ctr = document.getElementById('fichaCtr');
   var prev = document.querySelector('.ficha-gal-prev'), next = document.querySelector('.ficha-gal-next');
   var ticking = false;
+  watchBackdrops(track);
   function sync(){
     ticking = false;
+    if(track._glide) return; // las flechas ya marcaron la foto de destino
     var w = track.clientWidth || 1;
-    var i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / w)));
+    setCurrent(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / w))));
+  }
+  function setCurrent(i){
     if(i === curImgIdx && slides[i].classList.contains('is-current')) return;
     curImgIdx = i;
     slides.forEach(function(s, k){ s.classList.toggle('is-current', k === i); });
@@ -1580,10 +1633,25 @@ function setupFichaGallery(p){
     if(ctr) ctr.textContent = (i + 1) + ' / ' + slides.length;
     if(prev) prev.disabled = i === 0;
     if(next) next.disabled = i === slides.length - 1;
-    // Precarga la foto siguiente para que el paso sea instantáneo
-    var nx = slides[i + 1] && slides[i + 1].querySelector('img');
-    if(nx) nx.loading = 'eager';
+    preload(i);
   }
+  // Deja listas las dos fotos siguientes y la anterior
+  function preload(i){
+    [i + 1, i + 2, i - 1].forEach(function(k){
+      var im = slides[k] && slides[k].querySelector('img');
+      if(im && im.loading !== 'eager'){ im.loading = 'eager'; if(im.decode) im.decode().catch(function(){}); }
+    });
+  }
+  // Cada toque cuenta: el destino se marca al instante, sin esperar a que
+  // termine de deslizarse la foto anterior.
+  fichaGoTo = function(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    document.getElementById('fichaOv').classList.add('settled'); // corta el efecto de apertura
+    setCurrent(i);
+    glideTo(track, i * track.clientWidth, sync);
+  };
+  ['wheel','touchstart'].forEach(function(ev){ track.addEventListener(ev, function(){ if(track._glide) glideStop(track); }, {passive:true}); });
+  preload(0);
   track.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(sync); } }, {passive:true});
   track.scrollLeft = 0;
   // En la computadora también se puede arrastrar la foto con el mouse,
@@ -1593,6 +1661,7 @@ function setupFichaGallery(p){
     var drag = null;
     track.addEventListener('pointerdown', function(e){
       if(e.pointerType !== 'mouse' || e.button !== 0) return;
+      glideStop(track);
       drag = {x:e.clientX, left:track.scrollLeft, start:curImgIdx, moved:false};
       track.classList.add('is-dragging');
       try{ track.setPointerCapture(e.pointerId); }catch(err){}
@@ -1613,7 +1682,7 @@ function setupFichaGallery(p){
       var moved = drag.moved;
       drag = null;
       track.classList.remove('is-dragging');
-      track.scrollTo({left: target * w, behavior: REDUCE_MOTION ? 'auto' : 'smooth'});
+      fichaGoTo(target);
       if(moved){ track.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); }, {capture:true, once:true}); }
     }
     track.addEventListener('pointerup', endDrag);
@@ -1637,12 +1706,9 @@ function waLinkFor(p){
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 }
 var WA_ICON_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+var fichaGoTo = null;
 function fichaNav(dir){
-  var track = document.getElementById('fgTrack');
-  if(!track) return;
-  var n = track.children.length;
-  var target = Math.max(0, Math.min(n - 1, curImgIdx + dir));
-  track.scrollTo({left: target * track.clientWidth, behavior: REDUCE_MOTION ? 'auto' : 'smooth'});
+  if(fichaGoTo && document.getElementById('fgTrack')) fichaGoTo(curImgIdx + dir);
 }
 // Al cerrar la ficha no se pierde ni la posición de scroll ni los
 // filtros: la ficha es un modal superpuesto, nunca una navegación, así
@@ -1793,7 +1859,7 @@ function setupVacaciones(){
   var gal = document.getElementById('vacGal'), track = document.getElementById('vgTrack');
   if(!gal || !track || !VAC_FOTOS.length) return;
   track.innerHTML = VAC_FOTOS.map(function(f, i){
-    return '<figure class="vg-slide" style="--fg-bg:url(\'' + VAC_DIR + f[0] + '\')" role="group" aria-label="Foto ' + (i + 1) + ' de ' + VAC_FOTOS.length + '">' +
+    return '<figure class="vg-slide" role="group" aria-label="Foto ' + (i + 1) + ' de ' + VAC_FOTOS.length + '">' +
       '<img src="' + VAC_DIR + f[0] + '" alt="' + f[1] + '" loading="lazy" decoding="async" width="1600" height="1200"' +
       ' onerror="this.closest(\'.vg-slide\').remove();vacGalSync();">' +
       '<figcaption>' + f[1] + '</figcaption></figure>';
@@ -1802,7 +1868,9 @@ function setupVacaciones(){
   var prev = document.getElementById('vgPrev'), next = document.getElementById('vgNext'), count = document.getElementById('vgCount');
   function slides(){ return track.querySelectorAll('.vg-slide'); }
   function atEnd(){ return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+  var goal = null; // foto de destino mientras se desliza
   function cur(){
+    if(goal !== null && track._glide) return goal;
     var s = slides(), x = track.scrollLeft, best = 0, d = Infinity;
     if(s.length && x > 4 && atEnd()) return s.length - 1;
     s.forEach(function(el, i){ var dd = Math.abs(el.offsetLeft - track.offsetLeft - x); if(dd < d){ d = dd; best = i; } });
@@ -1811,8 +1879,13 @@ function setupVacaciones(){
   function go(i){
     var s = slides(); if(!s.length) return;
     i = Math.max(0, Math.min(s.length - 1, i));
-    track.scrollTo({left: s[i].offsetLeft - track.offsetLeft, behavior: REDUCE_MOTION ? 'auto' : 'smooth'});
+    goal = i;
+    [i + 1, i + 2].forEach(function(k){ var im = s[k] && s[k].querySelector('img'); if(im) im.loading = 'eager'; });
+    glideTo(track, Math.min(s[i].offsetLeft - track.offsetLeft, track.scrollWidth - track.clientWidth), vacGalSync);
+    vacGalSync();
   }
+  watchBackdrops(track);
+  ['wheel','touchstart'].forEach(function(ev){ track.addEventListener(ev, function(){ if(track._glide) glideStop(track); }, {passive:true}); });
   window.vacGalSync = function(){
     var s = slides();
     if(!s.length){ gal.hidden = true; return; }
@@ -1844,7 +1917,8 @@ function setupVacaciones(){
   var drag = null;
   track.addEventListener('pointerdown', function(e){
     if(e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = {x:e.clientX, left:track.scrollLeft, from:cur(), moved:false};
+    var at = cur(); glideStop(track);
+    drag = {x:e.clientX, left:track.scrollLeft, from:at, moved:false};
   });
   window.addEventListener('pointermove', function(e){
     if(!drag) return;
