@@ -31,6 +31,8 @@
 //      espiral. Después de agregar fotos, correr: python3 herramientas/elegir-fotos.py
 //      (elige solo las más lindas y parejas; si no se corre, la web las evalúa sola).
 //      del Inicio.
+//      "encuadre": "50% 25%" (opcional) ajusta qué parte de la portada se ve en
+//      la tarjeta: 0% = arriba, 100% = abajo. Sin este campo se usa 50% 62%.
 //   9. "wa" ya trae el mensaje de WhatsApp precargado con los datos de
 //      esta ficha — si cambiás el título o la dirección, lo ideal es
 //      actualizar también ese texto (la parte después de "text=").
@@ -362,6 +364,61 @@ window.MASSUCO_PROPERTIES = [
   "lng": -58.7215,
   "approxLocation": true,
   "hasLocation": true
+ },
+ {
+  "id": "laprida-40",
+  "encuadre": "50% 25%",
+  "title": "Departamento 3 ambientes con balcón en Merlo Norte",
+  "addr": "Laprida 40, 1° piso, entre Pte. Perón y Cámpora",
+  "loc": "Merlo Norte",
+  "type": "Departamento",
+  "typeKey": "depto",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 700000,
+  "priceFmt": "$ 700.000",
+  "priceSuf": "/mes",
+  "expensas": "+ expensas ($ 45.000)",
+  "ambientes": 3,
+  "dormitorios": 2,
+  "banos": 1,
+  "cocheras": null,
+  "antiguedad": "20",
+  "aptoCredito": false,
+  "desc": "Departamento de 3 ambientes en alquiler en Merlo Norte, en Laprida 40, 1° piso al contrafrente, entre Pte. Perón y Cámpora. Cocina comedor con bajo mesada y alacena (sin artefacto de cocina), baño completo, dos dormitorios con placard y balcón con lavadero. Estado muy bueno. Antigüedad 20 años. Alquiler $700.000 + expensas ($45.000). Contrato a 2 años con ajuste cuatrimestral por ICL. Requisitos para ingresar: mes adelantado, mes de depósito y mes de honorarios. Garantía propietaria o 3 recibos de sueldo. A cargo del inquilino: averiguaciones de garantía.",
+  "feats": [
+   "Balcón con lavadero",
+   "2 dormitorios con placard",
+   "Cocina comedor",
+   "Bajo mesada y alacena",
+   "Baño completo",
+   "1° piso",
+   "Muy buen estado",
+   "Contrato 2 años",
+   "Ajuste ICL"
+  ],
+  "imgs": [
+   "assets/propiedades/laprida-40/01.jpg",
+   "assets/propiedades/laprida-40/02.jpg",
+   "assets/propiedades/laprida-40/03.jpg",
+   "assets/propiedades/laprida-40/04.jpg",
+   "assets/propiedades/laprida-40/05.jpg",
+   "assets/propiedades/laprida-40/06.jpg",
+   "assets/propiedades/laprida-40/07.jpg",
+   "assets/propiedades/laprida-40/08.jpg",
+   "assets/propiedades/laprida-40/09.jpg",
+   "assets/propiedades/laprida-40/10.jpg",
+   "assets/propiedades/laprida-40/11.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Departamento%203%20ambientes%20con%20balc%C3%B3n%20en%20Merlo%20Norte%20%28Laprida%2040%2C%201%C2%B0%20piso%2C%20entre%20Pte.%20Per%C3%B3n%20y%20C%C3%A1mpora%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.65859,
+  "lng": -58.728245,
+  "approxLocation": true,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
  },
  {
   "id": "bariloche-823",

@@ -1288,7 +1288,7 @@ function propCardHTML(p, src){
     var obBg = p.status ? 'var(--deep)' : obColor;
     return '<article class="prop-card'+(avail?'':' inactive')+'" data-loc="'+esc(p.loc)+'" data-group="'+esc(groupKey(p))+'" tabindex="0" role="button" aria-label="Ver ficha de '+p.title.replace(/"/g,'&quot;')+'" '+
       'onclick="openFichaFromCard(this,\''+p.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openFichaFromCard(this,\''+p.id+'\');}">'+
-      '<div class="pc-ph"><span class="pc-ob" style="background:'+obBg+';">'+obText+'</span><img src="'+(src || p.imgs[0])+'" alt="" loading="lazy" decoding="async">'+
+      '<div class="pc-ph"><span class="pc-ob" style="background:'+obBg+';">'+obText+'</span><img src="'+(src || p.imgs[0])+'"'+(p.encuadre && (!src || src === p.imgs[0]) ? ' style="object-position:'+p.encuadre+'"' : '')+' alt="" loading="lazy" decoding="async">'+
         (avail && diferencial(p) ? '<span class="pc-dif">'+esc(diferencial(p))+'</span>' : '')+
         '<span class="pc-cta" aria-hidden="true">Ver propiedad <i>→</i></span>'+
       '</div>'+
