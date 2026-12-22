@@ -12,6 +12,7 @@
 !/.gitignore
 !/.nojekyll
 !/.gitattributes
+!/favicon.ico
 !/robots.txt
 !/sitemap.xml
 .DS_Store
