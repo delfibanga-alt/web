@@ -1585,26 +1585,46 @@ function glideStop(track){
 }
 // Fondo difuminado de cada foto: se calcula una sola vez, en chiquito, y
 // queda como imagen fija. Así no hay que recalcular el desenfoque al pasar.
-function paintBackdrop(img){
+// Safari puede avisar que la foto cargó antes de tenerla decodificada: en
+// ese caso la copia sale vacía (fondo negro), así que se reintenta.
+function paintBackdrop(img, source, tries){
   var slide = img.parentNode;
+  tries = tries || 0;
   if(!slide || slide._bd || !img.naturalWidth) return;
-  slide._bd = true;
+  source = source || img;
   try{
-    var w = 12, h = Math.max(4, Math.round(12 * img.naturalHeight / img.naturalWidth)), src = img, c, x;
+    var w = 12, h = Math.max(4, Math.round(12 * img.naturalHeight / img.naturalWidth)), src = source, c, x;
     for(var k = 0; k < 4; k++){
       c = document.createElement('canvas'); c.width = w; c.height = h;
       x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
       x.drawImage(src, 0, 0, w, h);
       src = c; w *= 2; h *= 2;
     }
+    if(x.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] < 250){
+      if(tries < 8) setTimeout(function(){ retryBackdrop(img, tries + 1); }, 60 * (tries + 1));
+      return;
+    }
     x.fillStyle = 'rgba(13,16,32,.45)'; x.fillRect(0, 0, c.width, c.height);
     slide.style.setProperty('--fg-bg', 'url(' + c.toDataURL('image/jpeg', .8) + ')');
+    slide._bd = true;
   }catch(e){}
+}
+function retryBackdrop(img, tries){
+  if(!img.isConnected) return; // la ficha ya se cerró
+  var copy = new Image();
+  copy.decoding = 'sync';
+  copy.onload = function(){
+    var go = function(){ paintBackdrop(img, copy, tries); };
+    if(copy.decode) copy.decode().then(go, go); else go();
+  };
+  copy.src = img.currentSrc || img.src;
 }
 function watchBackdrops(track){
   track.querySelectorAll('img').forEach(function(img){
-    if(img.complete && img.naturalWidth) paintBackdrop(img);
-    else img.addEventListener('load', function(){ paintBackdrop(img); }, {once:true});
+    var go = function(){ paintBackdrop(img); };
+    var ready = function(){ if(img.decode) img.decode().then(go, go); else go(); };
+    if(img.complete && img.naturalWidth) ready();
+    else img.addEventListener('load', ready, {once:true});
   });
 }
 // Galería: el carril usa scroll-snap, así que se recorre con el dedo de
