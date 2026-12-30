@@ -2376,6 +2376,44 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": false
  },
  {
+  "id": "chacabuco-entre-libertador-y-juncal",
+  "title": "Local de 30 m² cubiertos, en alquiler en Merlo Centro",
+  "addr": "Chacabuco, entre Av. Libertador y Juncal",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 1300000,
+  "priceFmt": "$ 1.300.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local en alquiler en Merlo Centro, sobre Chacabuco, entre Av. Libertador y Juncal. Tiene 30 m² cubiertos y está en una cuadra con mucho movimiento comercial. Alquiler $1.300.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "30 m² cubiertos",
+   "Cuadra muy comercial",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/chacabuco-entre-libertador-y-juncal/01.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%2030%20m%C2%B2%20cubiertos%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Chacabuco%2C%20entre%20Av.%20Libertador%20y%20Juncal%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.669986,
+  "lng": -58.7255334,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": "30",
+  "priceIsConsultar": false
+ },
+ {
   "id": "moreno-1336",
   "title": "Casa 4 ambientes con patio y terraza, en excelente estado",
   "addr": "Moreno 1336",
