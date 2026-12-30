@@ -467,6 +467,46 @@ window.MASSUCO_PROPERTIES = [
   "hasLocation": true
  },
  {
+  "id": "25-de-mayo-esquina-alberdi",
+  "title": "Local comercial de 350 m² en esquina, en alquiler en Merlo Sur",
+  "addr": "25 de Mayo esquina Alberdi",
+  "loc": "Merlo Sur",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 3500000,
+  "priceFmt": "$ 3.500.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": 4,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local comercial en alquiler en Merlo Sur, en la esquina de 25 de Mayo y Alberdi. Tiene aproximadamente 350 m², con amplio salón, cocina y 4 baños. Ideal para gran variedad de rubros comerciales. Alquiler $3.500.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Esquina de 350 m² aprox.",
+   "Amplio salón",
+   "Cocina",
+   "4 baños",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/25-de-mayo-esquina-alberdi/01.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20comercial%20de%20350%20m%C2%B2%20en%20esquina%2C%20en%20alquiler%20en%20Merlo%20Sur%20%2825%20de%20Mayo%20esquina%20Alberdi%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.6680847,
+  "lng": -58.7156216,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "pringles-590",
   "title": "Departamento 3 ambientes con terraza en Merlo Sur",
   "addr": "Pringles 590, entre Riobamba y Maipú",
