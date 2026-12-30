@@ -620,6 +620,46 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": false
  },
  {
+  "id": "sarandi-540",
+  "title": "Local de 244 m² cubiertos, en alquiler en Merlo Centro",
+  "addr": "Sarandí 540, entre Maipú y Riobamba",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 2000000,
+  "priceFmt": "$ 2.000.000",
+  "priceSuf": "/mes",
+  "expensas": "+ impuestos",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": 2,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local en alquiler en Merlo Centro, sobre Sarandí, entre Maipú y Riobamba. Tiene 244 m² cubiertos y 2 baños. Alquiler $2.000.000 más impuestos, con ajuste trimestral por ICL. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "244 m² cubiertos",
+   "2 baños",
+   "No se cobra llave",
+   "Ajuste trimestral por ICL"
+  ],
+  "imgs": [
+   "assets/propiedades/sarandi-540/01.jpg"
+  ],
+  "encuadre": "50% 46%",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%20244%20m%C2%B2%20cubiertos%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Sarand%C3%AD%20540%2C%20entre%20Maip%C3%BA%20y%20Riobamba%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.6681506,
+  "lng": -58.7253573,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": "244",
+  "priceIsConsultar": false
+ },
+ {
   "id": "bariloche-823",
   "title": "Dúplex 3 ambientes con balcón y patio en Parque San Martín",
   "addr": "Bariloche 823, entre 25 de Mayo y Rawson",
