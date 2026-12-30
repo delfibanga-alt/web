@@ -266,6 +266,46 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": false
  },
  {
+  "id": "libertad-esquina-rosas",
+  "title": "3 locales unidos en esquina, en alquiler en Merlo Centro",
+  "addr": "Libertad esquina Rosas",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 2500000,
+  "priceFmt": "$ 2.500.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": 3,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Tres locales unidos en alquiler en Merlo Centro, en la esquina de Libertad y Rosas. Suman 105 m² totales y tienen 3 baños. Alquiler $2.500.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Esquina: 3 locales unidos",
+   "105 m² totales",
+   "3 baños",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/libertad-esquina-rosas/01.jpg",
+   "assets/propiedades/libertad-esquina-rosas/02.jpg"
+  ],
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%203%20locales%20unidos%20en%20esquina%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Libertad%20esquina%20Rosas%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.6663464,
+  "lng": -58.7294044,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "bolivar-465",
   "title": "Departamento 2 ambientes con balcón y cochera en Merlo Centro",
   "addr": "Bolívar 465, 3° piso, entre Sarandí y Avellaneda",
