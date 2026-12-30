@@ -862,6 +862,46 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": false
  },
  {
+  "id": "av-libertador-esquina-maipu",
+  "title": "Local de 36,50 m² en esquina, en alquiler en Merlo Centro",
+  "addr": "Av. Libertador esquina Maipú",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 3000,
+  "priceFmt": "USD 3.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local en alquiler en Merlo Centro, en la esquina de Av. Libertador y Maipú. Tiene 36,50 m² y gran potencial comercial por su ubicación y visibilidad. Alquiler USD 3.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Esquina sobre Av. Libertador",
+   "36,50 m²",
+   "Gran visibilidad",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/av-libertador-esquina-maipu/01.jpg"
+  ],
+  "encuadre": "50% 50%",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%2036%2C50%20m%C2%B2%20en%20esquina%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Av.%20Libertador%20esquina%20Maip%C3%BA%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.6688678,
+  "lng": -58.7259218,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "av-argentina-790",
   "title": "Dúplex 3 ambientes con balcón y terraza en alquiler en Merlo Sur",
   "addr": "Av. Argentina 790, 1° piso, entre Sarmiento y Pellegrini",
