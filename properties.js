@@ -1162,6 +1162,45 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": false
  },
  {
+  "id": "riobamba-590",
+  "title": "Local de 3,20 x 7 m, en alquiler en Merlo Centro",
+  "addr": "Riobamba 590, entre Av. Libertador y Sarandí",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 1300000,
+  "priceFmt": "$ 1.300.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local en alquiler en Merlo Centro, sobre Riobamba, entre Av. Libertador y Sarandí. Mide 3,20 x 7 m y está en una cuadra con mucho movimiento comercial. Alquiler $1.300.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Cuadra muy comercial",
+   "3,20 x 7 m",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/riobamba-590/01.jpg"
+  ],
+  "encuadre": "50% 70%",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%203%2C20%20x%207%20m%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Riobamba%20590%2C%20entre%20Av.%20Libertador%20y%20Sarand%C3%AD%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.667715,
+  "lng": -58.7260249,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "libertad-575-piso-3",
   "title": "Departamento 3 ambientes con cochera y balcón en Merlo Sur",
   "addr": "Libertad 575, 3° piso, entre Riobamba y Maipú",
