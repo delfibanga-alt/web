@@ -755,6 +755,46 @@ window.MASSUCO_PROPERTIES = [
   "hasLocation": true
  },
  {
+  "id": "riobamba-entre-libertador-y-juncal",
+  "title": "Local de 6,50 x 9 m con entrepiso, en alquiler en Merlo Centro",
+  "addr": "Riobamba, entre Av. Libertador y Juncal",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 4500000,
+  "priceFmt": "$ 4.500.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local comercial en alquiler en Merlo Centro, sobre Riobamba, entre Av. Libertador y Juncal. Mide 6,50 x 9 m y tiene un entrepiso de iguales dimensiones. Ideal para gran variedad de rubros comerciales. Alquiler $4.500.000. No se cobra llave. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Entrepiso de 6,50 x 9 m",
+   "Planta baja de 6,50 x 9 m",
+   "Apto varios rubros",
+   "No se cobra llave"
+  ],
+  "imgs": [
+   "assets/propiedades/riobamba-entre-libertador-y-juncal/01.jpg"
+  ],
+  "encuadre": "50% 30%",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%206%2C50%20x%209%20m%20con%20entrepiso%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Riobamba%2C%20entre%20Av.%20Libertador%20y%20Juncal%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.6680125,
+  "lng": -58.7267171,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "rawson-545-2-piso",
   "title": "Departamento 2 ambientes con balcón en venta en Merlo Sur – apto crédito",
   "addr": "Rawson 545, 2° piso, entre Pte. Perón y Alberdi",
