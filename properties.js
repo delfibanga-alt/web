@@ -1615,6 +1615,45 @@ window.MASSUCO_PROPERTIES = [
   "priceIsConsultar": true
  },
  {
+  "id": "av-libertador-al-400",
+  "title": "Local de 3,50 x 17 m con entrepiso, en alquiler en Merlo Centro",
+  "addr": "Av. Libertador al 400, entre Maipú y Chacabuco",
+  "loc": "Merlo Centro",
+  "type": "Local",
+  "typeKey": "local",
+  "op": "rent",
+  "status": null,
+  "featured": false,
+  "priceNum": 4000000,
+  "priceFmt": "$ 4.000.000",
+  "priceSuf": "/mes",
+  "expensas": "",
+  "ambientes": null,
+  "dormitorios": null,
+  "banos": null,
+  "cocheras": null,
+  "antiguedad": null,
+  "aptoCredito": false,
+  "desc": "Local en alquiler en Merlo Centro, sobre Av. Libertador al 400, entre Maipú y Chacabuco. Mide 3,50 x 17 m y suma un entrepiso de la mitad del local. Alquiler $4.000.000. Consultá las condiciones de ingreso.",
+  "feats": [
+   "Sobre Av. Libertador",
+   "3,50 x 17 m",
+   "Entrepiso de la mitad del local"
+  ],
+  "imgs": [
+   "assets/propiedades/av-libertador-al-400/01.jpg"
+  ],
+  "encuadre": "50% 70%",
+  "wa": "https://wa.me/5491160931103?text=Hola%2C%20vi%20en%20su%20web%20la%20propiedad%20en%20alquiler%3A%20Local%20de%203%2C50%20x%2017%20m%20con%20entrepiso%2C%20en%20alquiler%20en%20Merlo%20Centro%20%28Av.%20Libertador%20al%20400%2C%20entre%20Maip%C3%BA%20y%20Chacabuco%29.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n.",
+  "lat": -34.66942,
+  "lng": -58.72559,
+  "approxLocation": false,
+  "hasLocation": true,
+  "patio": false,
+  "superficieCubiertaM2": null,
+  "priceIsConsultar": false
+ },
+ {
   "id": "jujuy-138",
   "title": "PH 3 ambientes con cochera y patio en Merlo Centro",
   "addr": "Jujuy 138, entre Perú y Pucheu",
